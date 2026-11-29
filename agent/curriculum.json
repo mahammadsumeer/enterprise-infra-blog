@@ -173,7 +173,7 @@
     "level": "Beginner",
     "slug": "ccna-basic-routing-static-lab",
     "title": "CCNA Lab: Configuring Static Routing and Basic IPv4 on Cisco IOS",
-    "done": false
+    "done": true
   },
   {
     "id": 23,
