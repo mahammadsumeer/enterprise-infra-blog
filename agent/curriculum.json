@@ -181,7 +181,7 @@
     "level": "Expert",
     "slug": "ccna-advanced-bgp-security-lab",
     "title": "CCNA Expert Lab: BGP Route Filtering, Communities, and Secure BGP Sessions",
-    "done": false
+    "done": true
   },
   {
     "id": 24,
