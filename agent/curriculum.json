@@ -189,7 +189,7 @@
     "level": "Intermediate",
     "slug": "cybersecurity-siem-log-analysis-lab",
     "title": "Cyber Security Lab: SIEM Log Collection, Correlation, and Alerting with Elastic Stack",
-    "done": false
+    "done": true
   },
   {
     "id": 25,
