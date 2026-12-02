@@ -1,15 +1,24 @@
 {{- $ctx := .cxt -}}
 {{- $alt := ($ctx.Params.cover.alt | default $ctx.Title | plainify) -}}
-{{- $slug := $ctx.File.ContentBaseName -}}
-{{- $customSvg := printf "static/images/topologies/%s.svg" $slug -}}
-{{- $imgUrl := "/images/topologies/default-topology.svg" -}}
-{{- if $ctx.Params.cover.image -}}
-  {{- $imgUrl = $ctx.Params.cover.image | absURL -}}
-{{- else if (fileExists $customSvg) -}}
-  {{- $imgUrl = (printf "/images/topologies/%s.svg" $slug) | absURL -}}
-{{- else -}}
-  {{- $imgUrl = "/images/topologies/default-topology.svg" | absURL -}}
+{{- $slug := "" -}}
+{{- with $ctx.File }}{{ $slug = .ContentBaseName }}{{ end -}}
+{{- $svgBySlug := printf "static/images/topologies/%s.svg" $slug -}}
+{{- $inlineSvgs := findRE `/images/[^"')\s]+\.svg` $ctx.RawContent 1 -}}
+{{- $finalImg := "" -}}
+
+{{- if and $slug (fileExists $svgBySlug) -}}
+  {{- $finalImg = (printf "/images/topologies/%s.svg" $slug) | absURL -}}
+{{- else if gt (len $inlineSvgs) 0 -}}
+  {{- $finalImg = (index $inlineSvgs 0) | absURL -}}
+{{- else if $ctx.Params.cover.image -}}
+  {{- $paramPath := printf "static/%s" (strings.TrimPrefix "/" $ctx.Params.cover.image) -}}
+  {{- if fileExists $paramPath -}}
+    {{- $finalImg = $ctx.Params.cover.image | absURL -}}
+  {{- end -}}
 {{- end -}}
+
+{{- if $finalImg -}}
 <figure class="entry-cover">
-  <img loading="lazy" src="{{ $imgUrl }}" alt="{{ $alt }}" style="width:100%;max-height:240px;object-fit:contain;background:#0f172a;border-radius:10px;padding:10px;border:1px solid #1e293b;" />
+  <img loading="lazy" src="{{ $finalImg }}" alt="{{ $alt }}" style="width:100%;max-height:250px;object-fit:contain;background:#0f172a;border-radius:10px;padding:10px;border:1px solid #1e293b;" />
 </figure>
+{{- end -}}
