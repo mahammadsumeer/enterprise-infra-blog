@@ -1,0 +1,15 @@
+{{- $ctx := .cxt -}}
+{{- $alt := ($ctx.Params.cover.alt | default $ctx.Title | plainify) -}}
+{{- $slug := $ctx.File.ContentBaseName -}}
+{{- $customSvg := printf "static/images/topologies/%s.svg" $slug -}}
+{{- $imgUrl := "/images/topologies/default-topology.svg" -}}
+{{- if $ctx.Params.cover.image -}}
+  {{- $imgUrl = $ctx.Params.cover.image | absURL -}}
+{{- else if (fileExists $customSvg) -}}
+  {{- $imgUrl = (printf "/images/topologies/%s.svg" $slug) | absURL -}}
+{{- else -}}
+  {{- $imgUrl = "/images/topologies/default-topology.svg" | absURL -}}
+{{- end -}}
+<figure class="entry-cover">
+  <img loading="lazy" src="{{ $imgUrl }}" alt="{{ $alt }}" style="width:100%;max-height:240px;object-fit:contain;background:#0f172a;border-radius:10px;padding:10px;border:1px solid #1e293b;" />
+</figure>
