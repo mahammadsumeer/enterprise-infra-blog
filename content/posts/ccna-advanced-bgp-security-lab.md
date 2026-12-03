@@ -37,29 +37,7 @@ All required tooling is freely available:
 
 The following diagram illustrates a three‑site enterprise backbone with two edge routers (PE‑1, PE‑2) connecting to a central route‑reflector (RR) and an external ISP (ISP‑A). All devices run BGP 4, and the lab focuses on **iBGP** (RR) and **eBGP** (ISP‑A).  
 
-```mermaid
-graph LR
-    ISP["ISP‑A (AS 65001)"]
-    RR["Route‑Reflector (RR) (AS 65000)"]
-    PE1["PE‑1 (Edge Router) (AS 65000)"]
-    PE2["PE‑2 (Edge Router) (AS 65000)"]
-    DC["Data‑Center Switch (L2)"]
-    LAN1["Branch LAN‑1 (10.1.0.0/16)"]
-    LAN2["Branch LAN‑2 (10.2.0.0/16)"]
-    LAN3["Data‑Center LAN (10.3.0.0/16)"]
-
-    ISP -->|eBGP| PE1
-    ISP -->|eBGP| PE2
-    PE1 -->|iBGP| RR
-    PE2 -->|iBGP| RR
-    RR -->|iBGP| PE1
-    RR -->|iBGP| PE2
-    PE1 -->|L2| DC
-    PE2 -->|L2| DC
-    DC --> LAN1
-    DC --> LAN2
-    DC --> LAN3
-```
+![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
 
 **Key design points**
 
