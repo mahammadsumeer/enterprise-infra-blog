@@ -1,65 +1,14 @@
-{{- $ctx := .cxt -}}
+{{- $ctx := .cxt | default . -}}
 {{- if $ctx.IsPage -}}
-{{- $alt := ($ctx.Params.cover.alt | default $ctx.Title | plainify) -}}
-{{- $slug := "" -}}
-{{- with $ctx.File }}{{ $slug = .ContentBaseName }}{{ end -}}
-{{- $svgBySlug := printf "static/images/topologies/%s.svg" $slug -}}
-{{- $inlineSvgs := findRE "/images/[a-zA-Z0-9_./-]+\\.svg" $ctx.RawContent 1 -}}
-{{- $finalImg := "" -}}
-
-{{- if and $slug (fileExists $svgBySlug) -}}
-  {{- $finalImg = (printf "/images/topologies/%s.svg" $slug) | absURL -}}
-{{- else if gt (len $inlineSvgs) 0 -}}
-  {{- $finalImg = (index $inlineSvgs 0) | absURL -}}
+{{- $svgs := findRE "/images/[a-zA-Z0-9_./-]+\.svg" $ctx.RawContent 1 -}}
+{{- $img := "" -}}
+{{- if gt (len $svgs) 0 -}}
+  {{- $img = (index $svgs 0) | absURL -}}
 {{- else if $ctx.Params.cover.image -}}
-  {{- $paramPath := printf "static/%s" (strings.TrimPrefix "/" $ctx.Params.cover.image) -}}
-  {{- if fileExists $paramPath -}}
-    {{- $finalImg = $ctx.Params.cover.image | absURL -}}
-  {{- end -}}
+  {{- $img = $ctx.Params.cover.image | absURL -}}
 {{- end -}}
-
-{{- if $finalImg -}}
-<style>
-@media (min-width: 680px) {
-  article.post-entry:has(> figure.entry-cover) {
-    display: grid !important;
-    grid-template-columns: 220px minmax(0, 1fr) !important;
-    column-gap: 20px !important;
-    align-items: center !important;
-  }
-  article.post-entry:has(> figure.entry-cover) > figure.entry-cover {
-    grid-column: 1 !important;
-    grid-row: 1 / span 4 !important;
-    width: 220px !important;
-    margin: 0 !important;
-  }
-  article.post-entry:has(> figure.entry-cover) > .entry-header,
-  article.post-entry:has(> figure.entry-cover) > .entry-content,
-  article.post-entry:has(> figure.entry-cover) > .entry-footer {
-    grid-column: 2 !important;
-  }
-}
-article.post-entry > figure.entry-cover img {
-  width: 220px !important;
-  height: 145px !important;
-  object-fit: contain !important;
-  background: transparent !important;
-  border-radius: 8px !important;
-  border: 1px solid var(--border) !important;
-  padding: 4px !important;
-}
-article.post-single > figure.entry-cover img {
-  width: 100% !important;
-  max-height: 440px !important;
-  object-fit: contain !important;
-  background: transparent !important;
-  border-radius: 10px !important;
-  border: 1px solid var(--border) !important;
-  padding: 6px !important;
-}
-</style>
-<figure class="entry-cover">
-  <img loading="lazy" src="{{ $finalImg }}" alt="{{ $alt }}" />
-</figure>
+{{- if $img -}}
+<style>@media(min-width:680px){article.post-entry:has(>figure.entry-cover){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;column-gap:20px!important;align-items:center!important}article.post-entry:has(>figure.entry-cover)>figure.entry-cover{grid-column:1!important;grid-row:1/span 4!important;width:220px!important;margin:0!important}article.post-entry:has(>figure.entry-cover)>.entry-header,article.post-entry:has(>figure.entry-cover)>.entry-content,article.post-entry:has(>figure.entry-cover)>.entry-footer{grid-column:2!important}}article.post-entry>figure.entry-cover img{width:220px!important;height:145px!important;object-fit:contain!important;background:transparent!important;border-radius:8px!important;border:1px solid var(--border)!important;padding:4px!important}</style>
+<figure class="entry-cover"><img loading="lazy" src="{{ $img }}" alt="{{ $ctx.Title }}" /></figure>
 {{- end -}}
 {{- end -}}
