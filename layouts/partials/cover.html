@@ -1,9 +1,10 @@
 {{- $ctx := .cxt -}}
+{{- if $ctx.IsPage -}}
 {{- $alt := ($ctx.Params.cover.alt | default $ctx.Title | plainify) -}}
 {{- $slug := "" -}}
 {{- with $ctx.File }}{{ $slug = .ContentBaseName }}{{ end -}}
 {{- $svgBySlug := printf "static/images/topologies/%s.svg" $slug -}}
-{{- $inlineSvgs := findRE `/images/[^"')\s]+\.svg` $ctx.RawContent 1 -}}
+{{- $inlineSvgs := findRE "/images/[a-zA-Z0-9_./-]+\\.svg" $ctx.RawContent 1 -}}
 {{- $finalImg := "" -}}
 
 {{- if and $slug (fileExists $svgBySlug) -}}
@@ -60,4 +61,5 @@ article.post-single > figure.entry-cover img {
 <figure class="entry-cover">
   <img loading="lazy" src="{{ $finalImg }}" alt="{{ $alt }}" />
 </figure>
+{{- end -}}
 {{- end -}}
