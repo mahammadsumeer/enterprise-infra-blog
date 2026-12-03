@@ -205,7 +205,7 @@
     "level": "Expert",
     "slug": "aws-advanced-eks-iam-guardduty-lab",
     "title": "AWS Lab: Secure EKS Cluster with IAM Roles for Service Accounts and GuardDuty Integration",
-    "done": false
+    "done": true
   },
   {
     "id": 27,
