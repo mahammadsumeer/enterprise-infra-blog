@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1100" width="1500" height="1100" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>BGP Route Filtering, Communities and Secure BGP Sessions - Network Topology</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10081d"/><stop offset="1" stop-color="#1c1038"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f472b6" stop-opacity="0"/><stop offset="0.5" stop-color="#c084fc"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+<linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7ab8"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<linearGradient id="gPE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="gRR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>
+<linearGradient id="gDC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="gScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+<filter id="glowP" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#c084fc" flood-opacity="0.45"/></filter>
+<filter id="glowG" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#34d399" flood-opacity="0.45"/></filter>
+<filter id="glowK" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#f472b6" flood-opacity="0.45"/></filter>
+<filter id="glowO" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#fb923c" flood-opacity="0.45"/></filter>
+<filter id="glowC" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22d3ee" flood-opacity="0.4"/></filter>
+
+<!-- ISP cloud with router mark -->
+<g id="cloud">
+ <path d="M-38 18 C-58 18 -60 -8 -38 -10 C-38 -30 -8 -36 4 -20 C16 -34 46 -24 42 -6 C60 -4 60 18 40 18 Z" fill="url(#gCloud)" stroke="#9d174d" stroke-width="2" filter="url(#glowK)"/>
+ <g transform="translate(2,0) scale(0.62)">
+  <path d="M-17 0H17M0 -17V17" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g fill="#fff"><polygon points="24,0 12,-9 12,9"/><polygon points="-24,0 -12,-9 -12,9"/><polygon points="0,-24 -9,-12 9,-12"/><polygon points="0,24 -9,12 9,12"/></g>
+ </g>
+</g>
+
+<!-- PE edge router (violet) -->
+<g id="pe">
+ <circle r="32" fill="url(#gPE)" stroke="#4c1d95" stroke-width="2" filter="url(#glowP)"/>
+ <circle r="26" fill="none" stroke="#ddd6fe" stroke-opacity="0.5" stroke-width="1.5"/>
+ <path d="M-17 0H17M0 -17V17" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+ <g fill="#fff"><polygon points="23,0 12,-8 12,8"/><polygon points="-23,0 -12,-8 -12,8"/><polygon points="0,-23 -8,-12 8,-12"/><polygon points="0,23 -8,12 8,12"/></g>
+</g>
+
+<!-- Route reflector (emerald hexagon with hub) -->
+<g id="rr">
+ <polygon points="-34,0 -17,-30 17,-30 34,0 17,30 -17,30" fill="url(#gRR)" stroke="#065f46" stroke-width="2" filter="url(#glowG)"/>
+ <g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none">
+  <line x1="0" y1="0" x2="0" y2="-17"/><line x1="0" y1="0" x2="-15" y2="9"/><line x1="0" y1="0" x2="15" y2="9"/>
+ </g>
+ <g fill="#fff"><circle r="6"/><circle cx="0" cy="-19" r="4.5"/><circle cx="-16.5" cy="10" r="4.5"/><circle cx="16.5" cy="10" r="4.5"/></g>
+</g>
+
+<!-- DC L2 switch (orange) -->
+<g id="dcsw">
+ <rect x="-48" y="-24" width="96" height="48" rx="10" fill="url(#gDC)" stroke="#7c2d12" stroke-width="2" filter="url(#glowO)"/>
+ <path d="M-28 -8H20M28 6H-20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <polygon points="30,-8 18,-15 18,-1" fill="#fff"/><polygon points="-30,6 -18,-1 -18,13" fill="#fff"/>
+ <g fill="#ffedd5"><circle cx="-33" cy="17" r="1.8"/><circle cx="-22" cy="17" r="1.8"/><circle cx="-11" cy="17" r="1.8"/><circle cx="0" cy="17" r="1.8"/><circle cx="11" cy="17" r="1.8"/><circle cx="22" cy="17" r="1.8"/><circle cx="33" cy="17" r="1.8"/></g>
+</g>
+
+<!-- Laptop host (cyan) -->
+<g id="pc">
+ <rect x="-22" y="-20" width="44" height="30" rx="4" fill="#0f172a" stroke="#67e8f9" stroke-width="2" filter="url(#glowC)"/>
+ <rect x="-18" y="-16" width="36" height="22" rx="2" fill="url(#gScr)"/>
+ <path d="M-30 16 H30 L24 10 H-24 Z" fill="#67e8f9" stroke="#0e7490" stroke-width="1"/>
+</g>
+</defs>
+<style>
+.title{font-size:30px;font-weight:800;fill:#faf5ff;letter-spacing:.3px}
+.subtitle{font-size:13.5px;fill:#b8a9d9;letter-spacing:1.3px}
+.zone{fill:rgba(192,132,252,0.05);stroke:#4c3a7a;stroke-width:1.5}
+.zoneI{fill:rgba(244,114,182,0.06);stroke:#7a3a63;stroke-width:1.5}
+.zhead{font-size:12px;font-weight:700;fill:#b8a9d9;letter-spacing:2px}
+.zheadK{font-size:12px;font-weight:700;fill:#f9a8d4;letter-spacing:2px}
+.dev{font-size:19px;font-weight:800;fill:#faf5ff}
+.role{font-size:12px;fill:#d4c8ee}
+.lo{font-size:11px;fill:#fcd34d;font-family:'JetBrains Mono',Consolas,monospace}
+.mg{font-size:11px;fill:#94a3b8;font-family:'JetBrains Mono',Consolas,monospace}
+.ppt{font-size:10.5px;font-weight:700;fill:#e9e0ff}
+.pip{font-size:11px;font-weight:700;font-family:'JetBrains Mono',Consolas,monospace}
+.note{font-size:11px;font-weight:600;fill:#6ee7b7;letter-spacing:.5px}
+.ipl{font-size:11px;font-weight:600;fill:#67e8f9;font-family:'JetBrains Mono',Consolas,monospace}
+.card{fill:#150d28;stroke:#4c3a7a;stroke-width:1.5}
+.ch{font-size:11px;font-weight:700;fill:#c084fc;letter-spacing:2px}
+.ct{font-size:12.5px;fill:#d4c8ee}
+.foot{font-size:11px;fill:#7c6fa3}
+.ebgp{stroke:#f472b6;stroke-width:3.5;stroke-linecap:round;fill:none}
+.ibgp{stroke:#34d399;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 6;fill:none}
+.pedc{stroke:#a78bfa;stroke-width:3;stroke-linecap:round;fill:none}
+.lan{stroke:#22d3ee;stroke-width:3;stroke-linecap:round;fill:none}
+.up{fill:#4ade80;stroke:#10081d;stroke-width:1.5}
+</style>
+<rect width="1500" height="1100" fill="url(#bg)"/>
+<text x="750" y="52" text-anchor="middle" class="title">BGP Route Filtering, Communities &amp; Secure BGP Sessions</text>
+<text x="750" y="80" text-anchor="middle" class="subtitle">CCNA EXPERT LAB TOPOLOGY  ·  eBGP TO ISP-A  ·  iBGP ROUTE REFLECTOR  ·  AS 65000 / AS 65001</text>
+<rect x="480" y="94" width="540" height="3" rx="1.5" fill="url(#accent)"/>
+<rect class="zoneI" x="480" y="120" width="540" height="180" rx="22"/>
+<text class="zheadK" x="502" y="148">AS 65001  ·  UPSTREAM PROVIDER</text>
+<rect class="zone" x="40" y="375" width="1420" height="585" rx="24"/>
+<text class="zhead" x="62" y="405">AS 65000  ·  ENTERPRISE BACKBONE</text>
+<text class="zhead" x="1438" y="405" text-anchor="end">RR CLIENTS: PE1, PE2</text>
+<line class="ebgp" x1="750" y1="215" x2="330" y2="470"/>
+<line class="ebgp" x1="750" y1="215" x2="1170" y2="470"/>
+<line class="ibgp" x1="330" y1="470" x2="750" y2="470"/>
+<line class="ibgp" x1="750" y1="470" x2="1170" y2="470"/>
+<line class="pedc" x1="330" y1="470" x2="750" y2="700"/>
+<line class="pedc" x1="1170" y1="470" x2="750" y2="700"/>
+<line class="lan" x1="750" y1="700" x2="400" y2="860"/>
+<line class="lan" x1="750" y1="700" x2="750" y2="860"/>
+<line class="lan" x1="750" y1="700" x2="1100" y2="860"/>
+<use xlink:href="#cloud" x="750" y="215"/>
+<use xlink:href="#pe" x="330" y="470"/>
+<use xlink:href="#pe" x="1170" y="470"/>
+<use xlink:href="#rr" x="750" y="470"/>
+<use xlink:href="#dcsw" x="750" y="700"/>
+<use xlink:href="#pc" x="400" y="860"/>
+<use xlink:href="#pc" x="750" y="860"/>
+<use xlink:href="#pc" x="1100" y="860"/>
+<g class="up">
+<circle cx="717.1" cy="235.0" r="4.5"/>
+<circle cx="357.4" cy="453.4" r="4.5"/>
+<circle cx="782.9" cy="235.0" r="4.5"/>
+<circle cx="1142.6" cy="453.4" r="4.5"/>
+<circle cx="362.0" cy="470.0" r="4.5"/>
+<circle cx="716.0" cy="470.0" r="4.5"/>
+<circle cx="784.0" cy="470.0" r="4.5"/>
+<circle cx="1138.0" cy="470.0" r="4.5"/>
+<circle cx="358.1" cy="485.4" r="4.5"/>
+<circle cx="706.2" cy="676.0" r="4.5"/>
+<circle cx="1141.9" cy="485.4" r="4.5"/>
+<circle cx="793.8" cy="676.0" r="4.5"/>
+<circle cx="702.0" cy="721.9" r="4.5"/>
+<circle cx="430.0" cy="846.3" r="4.5"/>
+<circle cx="750.0" cy="724.0" r="4.5"/>
+<circle cx="750.0" cy="840.0" r="4.5"/>
+<circle cx="798.0" cy="721.9" r="4.5"/>
+<circle cx="1070.0" cy="846.3" r="4.5"/>
+</g>
+<rect x="612.0" y="249.0" width="108" height="34" rx="8" fill="#150d28" stroke="#f472b6" stroke-width="1.5"/>
+<text class="ppt" x="666.0" y="262.0" text-anchor="middle">Gi0/0</text>
+<text class="pip" x="666.0" y="276.0" text-anchor="middle" fill="#f472b6">203.0.113.1/30</text>
+<rect x="360.0" y="402.0" width="108" height="34" rx="8" fill="#150d28" stroke="#f472b6" stroke-width="1.5"/>
+<text class="ppt" x="414.0" y="415.0" text-anchor="middle">Gi0/0</text>
+<text class="pip" x="414.0" y="429.0" text-anchor="middle" fill="#f472b6">203.0.113.2/30</text>
+<rect x="452.0" y="324.5" width="176" height="36" rx="9" fill="#150d28" stroke="#f472b6" stroke-width="1.8"/>
+<g transform="translate(472.0,341.5)"><path d="M0 -11 L10 -7 V2 C10 8 5 12 0 14 C-5 12 -10 8 -10 2 V-7 Z" fill="#f472b6"/><path d="M-4 1 L-1 4 L5 -3" stroke="#150d28" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="pip" x="550.0" y="339.5" text-anchor="middle" fill="#f472b6">203.0.113.0/30</text>
+<text class="ppt" x="550.0" y="353.5" text-anchor="middle">eBGP · MD5 + GTSM</text>
+<rect x="780.0" y="249.0" width="108" height="34" rx="8" fill="#150d28" stroke="#f472b6" stroke-width="1.5"/>
+<text class="ppt" x="834.0" y="262.0" text-anchor="middle">Gi0/1</text>
+<text class="pip" x="834.0" y="276.0" text-anchor="middle" fill="#f472b6">203.0.113.5/30</text>
+<rect x="1032.0" y="402.0" width="108" height="34" rx="8" fill="#150d28" stroke="#f472b6" stroke-width="1.5"/>
+<text class="ppt" x="1086.0" y="415.0" text-anchor="middle">Gi0/0</text>
+<text class="pip" x="1086.0" y="429.0" text-anchor="middle" fill="#f472b6">203.0.113.6/30</text>
+<rect x="872.0" y="324.5" width="176" height="36" rx="9" fill="#150d28" stroke="#f472b6" stroke-width="1.8"/>
+<g transform="translate(892.0,341.5)"><path d="M0 -11 L10 -7 V2 C10 8 5 12 0 14 C-5 12 -10 8 -10 2 V-7 Z" fill="#f472b6"/><path d="M-4 1 L-1 4 L5 -3" stroke="#150d28" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="pip" x="970.0" y="339.5" text-anchor="middle" fill="#f472b6">203.0.113.4/30</text>
+<text class="ppt" x="970.0" y="353.5" text-anchor="middle">eBGP · MD5 + GTSM</text>
+<rect x="391.0" y="453.0" width="108" height="34" rx="8" fill="#150d28" stroke="#34d399" stroke-width="1.5"/>
+<text class="ppt" x="445.0" y="466.0" text-anchor="middle">Gi0/1 · Lo0</text>
+<text class="pip" x="445.0" y="480.0" text-anchor="middle" fill="#34d399">10.0.0.1/32</text>
+<rect x="586.0" y="453.0" width="108" height="34" rx="8" fill="#150d28" stroke="#34d399" stroke-width="1.5"/>
+<text class="ppt" x="640.0" y="466.0" text-anchor="middle">Gi0/0 · Lo0</text>
+<text class="pip" x="640.0" y="480.0" text-anchor="middle" fill="#34d399">10.0.0.2/32</text>
+<text class="note" x="540" y="446" text-anchor="middle">iBGP · RR CLIENT</text>
+<rect x="806.0" y="453.0" width="108" height="34" rx="8" fill="#150d28" stroke="#34d399" stroke-width="1.5"/>
+<text class="ppt" x="860.0" y="466.0" text-anchor="middle">Gi0/1 · Lo0</text>
+<text class="pip" x="860.0" y="480.0" text-anchor="middle" fill="#34d399">10.0.0.2/32</text>
+<rect x="1001.0" y="453.0" width="108" height="34" rx="8" fill="#150d28" stroke="#34d399" stroke-width="1.5"/>
+<text class="ppt" x="1055.0" y="466.0" text-anchor="middle">Gi0/1 · Lo0</text>
+<text class="pip" x="1055.0" y="480.0" text-anchor="middle" fill="#34d399">10.0.0.3/32</text>
+<text class="note" x="960" y="446" text-anchor="middle">iBGP · RR CLIENT</text>
+<rect x="368.4" y="503.6" width="108" height="34" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="ppt" x="422.4" y="516.6" text-anchor="middle">Gi0/2</text>
+<text class="pip" x="422.4" y="530.6" text-anchor="middle" fill="#a78bfa">10.3.0.1/24</text>
+<rect x="603.6" y="632.4" width="108" height="34" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="ppt" x="657.6" y="645.4" text-anchor="middle">Gi0/1</text>
+<text class="pip" x="657.6" y="659.4" text-anchor="middle" fill="#a78bfa">L2 trunk</text>
+<rect x="488.0" y="573.0" width="104" height="24" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="pip" x="540.0" y="589.0" text-anchor="middle" fill="#a78bfa">10.3.0.0/24</text>
+<rect x="1023.6" y="503.6" width="108" height="34" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="ppt" x="1077.6" y="516.6" text-anchor="middle">Gi0/2</text>
+<text class="pip" x="1077.6" y="530.6" text-anchor="middle" fill="#a78bfa">10.3.0.2/24</text>
+<rect x="788.4" y="632.4" width="108" height="34" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="ppt" x="842.4" y="645.4" text-anchor="middle">Gi0/2</text>
+<text class="pip" x="842.4" y="659.4" text-anchor="middle" fill="#a78bfa">L2 trunk</text>
+<rect x="908.0" y="573.0" width="104" height="24" rx="8" fill="#150d28" stroke="#a78bfa" stroke-width="1.5"/>
+<text class="pip" x="960.0" y="589.0" text-anchor="middle" fill="#a78bfa">10.3.0.0/24</text>
+<rect x="517.0" y="763.0" width="116" height="34" rx="8" fill="#150d28" stroke="#22d3ee" stroke-width="1.5"/>
+<text class="ppt" x="575.0" y="776.0" text-anchor="middle">Fa0/1 · LAN-1</text>
+<text class="pip" x="575.0" y="790.0" text-anchor="middle" fill="#22d3ee">10.1.0.0/16</text>
+<rect x="692.0" y="763.0" width="116" height="34" rx="8" fill="#150d28" stroke="#22d3ee" stroke-width="1.5"/>
+<text class="ppt" x="750.0" y="776.0" text-anchor="middle">Fa0/2 · LAN-2</text>
+<text class="pip" x="750.0" y="790.0" text-anchor="middle" fill="#22d3ee">10.2.0.0/16</text>
+<rect x="867.0" y="763.0" width="116" height="34" rx="8" fill="#150d28" stroke="#22d3ee" stroke-width="1.5"/>
+<text class="ppt" x="925.0" y="776.0" text-anchor="middle">Fa0/3 · DC LAN</text>
+<text class="pip" x="925.0" y="790.0" text-anchor="middle" fill="#22d3ee">10.3.0.0/24</text>
+<text class="dev" x="822" y="200">ISP-A</text>
+<text class="role" x="822" y="216">Upstream Provider · AS 65001</text>
+<text class="lo" x="822" y="232">Lo0 203.0.113.1/32</text>
+<text class="mg" x="678" y="208" text-anchor="end">OOB MGMT</text>
+<text class="mg" x="678" y="224" text-anchor="end">192.168.100.1/24</text>
+<g text-anchor="end"><text class="dev" x="288" y="458">PE1</text><text class="role" x="288" y="476">Edge Router · AS 65000</text><text class="lo" x="288" y="492">Lo0 10.0.0.1/32</text><text class="mg" x="288" y="508">Mgmt 192.168.101.1/24</text></g>
+<g><text class="dev" x="1212" y="458">PE2</text><text class="role" x="1212" y="476">Edge Router · AS 65000</text><text class="lo" x="1212" y="492">Lo0 10.0.0.3/32</text><text class="mg" x="1212" y="508">Mgmt 192.168.102.1/24</text></g>
+<g text-anchor="middle"><text class="dev" x="750" y="530">RR</text><text class="role" x="750" y="548">Route Reflector · AS 65000</text><text class="lo" x="750" y="564">Lo0 10.0.0.2/32</text><text class="mg" x="750" y="580">Mgmt 192.168.103.1/24</text></g>
+<text class="dev" x="812" y="684" style="font-size:16px">DC-SW</text><text class="role" x="812" y="700">Data-Center L2 Switch</text><text class="role" x="812" y="716" style="fill:#fdba74">L2 only · not in BGP</text>
+<g text-anchor="middle"><text class="dev" x="400" y="908" style="font-size:15px">PC1 · LAN-1</text><text class="ipl" x="400" y="924">10.1.1.10/24</text><text class="role" x="400" y="940" style="font-size:11px">GW 10.1.0.1</text></g>
+<g text-anchor="middle"><text class="dev" x="750" y="908" style="font-size:15px">PC2 · LAN-2</text><text class="ipl" x="750" y="924">10.2.2.10/24</text><text class="role" x="750" y="940" style="font-size:11px">GW 10.2.0.1</text></g>
+<g text-anchor="middle"><text class="dev" x="1100" y="908" style="font-size:15px">PC3 · DC LAN</text><text class="ipl" x="1100" y="924">10.3.3.10/24</text><text class="role" x="1100" y="940" style="font-size:11px">GW 10.3.0.1</text></g>
+<rect class="card" x="40" y="985" width="600" height="70" rx="14"/>
+<text class="ch" x="62" y="1007">LEGEND</text>
+<line class="ebgp" x1="62" y1="1034" x2="94" y2="1034"/>
+<text class="ct" x="104" y="1038">eBGP (MD5 + GTSM)</text>
+<line class="ibgp" x1="232" y1="1034" x2="264" y2="1034"/>
+<text class="ct" x="274" y="1038">iBGP (RR client)</text>
+<line class="pedc" x1="392" y1="1034" x2="424" y2="1034"/>
+<text class="ct" x="434" y="1038">PE to DC link</text>
+<line class="lan" x1="522" y1="1034" x2="554" y2="1034"/>
+<text class="ct" x="564" y="1038">LAN access</text>
+<rect class="card" x="660" y="985" width="800" height="70" rx="14"/>
+<text class="ch" x="682" y="1007">SECURITY &amp; POLICY</text>
+<text class="ct" x="682" y="1027">Inbound: prefix-list ISP_IN · AS-PATH ACL 10 (deny _65099_) · set community 65000:100 (PE1) / 65000:101 (PE2)</text>
+<text class="ct" x="682" y="1044">Outbound: 65000:200 (PE1) / 65000:201 (PE2) · MD5 on eBGP · GTSM (ttl-security hops 2) · PE1 &amp; PE2 are RR clients</text>
+<text class="foot" x="750" y="1085" text-anchor="middle">Source: Enterprise Infra &amp; Cloud Labs · CCNA Expert Lab: BGP Route Filtering, Communities, and Secure BGP Sessions (Sections 2 &amp; 3)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxNDIyNzYxNy1lODUzLTQ4ZmUtYTk5Yy1jOGY0Zjg1OWIwOTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLJivZmw3rjo6DjR34LbG5gAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiOWIwZDcyZS02NTE1LTRkYTQtYjBmYi02MGRmZTA0Nzk4MmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNov0cEeDBjxkHTYmf77cueeQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvbdGbNzb5yPqTpp3yXMP4VtmRuY16BJAouR2QzA+5/6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL0MEEU/SQBLv/J0mSIpaaIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKAETIT2Gu/RxrkX8TXlkF+oweCcgQan5rdJPUgsYzagZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUW6Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE0MjI3NjE3LWU4NTMtNDhmZS1hOTljLWM4ZjRmODU5YjA5OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM3ZmExMzg2LTIwMGMtNDM2OS1iOWYzLTRkZTExNDQzZmVlNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC9t0Zs3NvnI+pOmnfJcw/hW2ZG5jXoEkCi5HZDMD7n/qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJpC5q7n1mmRyFcbq4AqLFbtpIfZR6b2l8XGoddStenuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggPL6c1PZjAeaJt1R+wfq6HTaxzqgcPZrBIQcpTQOhD0F0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHsGR4K5efYMKfFN4LaUdVjQKSmNOV9COKItZ9ioZgoaU6Oa1XyGilMWXYHbCf/83U5JspkTWGqsJVt4PADzIVk=</c2pa:manifest></metadata></svg>
