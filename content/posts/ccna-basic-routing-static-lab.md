@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/static-routing-lab-topology.svg"
 title: "CCNA Lab: Configuring Static Routing and Basic IPv4 on Cisco IOS"
 date: "2026-11-29"
 draft: false
