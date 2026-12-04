@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/gcp-cloud-functions-cicd-topology.svg"
 title: "GCP Lab: Building Serverless Cloud Functions with Cloud Build and IAM Best Practices"
 date: "2026-11-25"
 draft: false
