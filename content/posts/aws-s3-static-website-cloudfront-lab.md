@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/aws_s3_cloudfront_waf_topology.svg"
 mermaid: true
 title: "AWS Lab: Deploying a Secure Static Website on S3 with CloudFront and WAF"
 date: "2026-11-23"
