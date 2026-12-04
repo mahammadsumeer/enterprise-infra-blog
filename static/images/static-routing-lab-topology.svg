@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 960" width="1500" height="960" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Static Routing and Basic IPv4 on Cisco IOS - Network Topology</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04161a"/><stop offset="1" stop-color="#0b2a36"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb923c" stop-opacity="0"/><stop offset="0.5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></linearGradient>
+<linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<filter id="glowO" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#fb923c" flood-opacity="0.5"/></filter>
+<filter id="glowT" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#2dd4bf" flood-opacity="0.45"/></filter>
+<filter id="glowL" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#a3e635" flood-opacity="0.4"/></filter>
+
+<!-- IOSv router (amber) -->
+<g id="rtr">
+ <circle r="32" fill="url(#gR)" stroke="#7c2d12" stroke-width="2" filter="url(#glowO)"/>
+ <circle r="26" fill="none" stroke="#fff7ed" stroke-opacity="0.55" stroke-width="1.5"/>
+ <path d="M-17 0H17M0 -17V17" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+ <g fill="#fff"><polygon points="23,0 12,-8 12,8"/><polygon points="-23,0 -12,-8 -12,8"/><polygon points="0,-23 -8,-12 8,-12"/><polygon points="0,23 -8,12 8,12"/></g>
+</g>
+<!-- L2 access switch (teal) -->
+<g id="sw">
+ <rect x="-42" y="-22" width="84" height="44" rx="9" fill="url(#gS)" stroke="#134e4a" stroke-width="2" filter="url(#glowT)"/>
+ <path d="M-24 -7H16M24 7H-16" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <polygon points="26,-7 15,-14 15,0" fill="#fff"/><polygon points="-26,7 -15,0 -15,14" fill="#fff"/>
+ <g fill="#ccfbf1"><circle cx="-28" cy="17" r="1.8"/><circle cx="-14" cy="17" r="1.8"/><circle cx="0" cy="17" r="1.8"/><circle cx="14" cy="17" r="1.8"/><circle cx="28" cy="17" r="1.8"/></g>
+</g>
+<!-- VPCS host (terminal monitor) -->
+<g id="vpc">
+ <rect x="-26" y="-22" width="52" height="34" rx="5" fill="#0b1f24" stroke="#bef264" stroke-width="2" filter="url(#glowL)"/>
+ <rect x="-22" y="-18" width="44" height="26" rx="3" fill="#052e16"/>
+ <path d="M-14 -10 L-7 -4 L-14 2" stroke="#86efac" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M-3 3 H9" stroke="#86efac" stroke-width="2.5" stroke-linecap="round"/>
+ <rect x="-4" y="12" width="8" height="6" fill="#bef264"/><rect x="-14" y="18" width="28" height="4" rx="2" fill="#bef264"/>
+</g>
+</defs>
+<style>
+.title{font-size:30px;font-weight:800;fill:#f0fdfa;letter-spacing:.3px}
+.subtitle{font-size:13.5px;fill:#8fb8bd;letter-spacing:1.3px}
+.zone{fill:rgba(45,212,191,0.05);stroke:#1f5560;stroke-width:1.5}
+.zhead{font-size:12px;font-weight:700;fill:#8fb8bd;letter-spacing:2px}
+.zsub{font-size:12px;font-weight:600;fill:#5f8f96;font-family:'JetBrains Mono',Consolas,monospace}
+.dev{font-size:19px;font-weight:800;fill:#f0fdfa}
+.role{font-size:12px;fill:#bfe0e3}
+.tag{font-size:11px;fill:#fbbf24;font-family:'JetBrains Mono',Consolas,monospace}
+.ppt{font-size:10.5px;font-weight:700;fill:#e6fffb}
+.pip{font-size:11px;font-weight:700;font-family:'JetBrains Mono',Consolas,monospace}
+.ipl{font-size:11px;font-weight:600;fill:#7dd3fc;font-family:'JetBrains Mono',Consolas,monospace}
+.card{fill:#08222a;stroke:#1f5560;stroke-width:1.5}
+.ch{font-size:11px;font-weight:700;fill:#2dd4bf;letter-spacing:2px}
+.ct{font-size:12.5px;fill:#bfe0e3}
+.cm{font-size:11.5px;fill:#fde68a;font-family:'JetBrains Mono',Consolas,monospace}
+.cn{font-size:11px;fill:#8fb8bd}
+.foot{font-size:11px;fill:#5f8f96}
+.wan{stroke:#fb923c;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:10 6;fill:none}
+.lA{stroke:#2dd4bf;stroke-width:3;stroke-linecap:round;fill:none}
+.lB{stroke:#38bdf8;stroke-width:3;stroke-linecap:round;fill:none}
+.lC{stroke:#a3e635;stroke-width:3;stroke-linecap:round;fill:none}
+.trk{stroke:#e879f9;stroke-width:3.5;stroke-linecap:round;fill:none}
+.up{fill:#4ade80;stroke:#04161a;stroke-width:1.5}
+</style>
+<rect width="1500" height="960" fill="url(#bg)"/>
+<text x="750" y="52" text-anchor="middle" class="title">Static Routing &amp; Basic IPv4 on Cisco IOS</text>
+<text x="750" y="80" text-anchor="middle" class="subtitle">CCNA LAB TOPOLOGY  ·  TWO IOSv ROUTERS  ·  THREE LANs  ·  /30 SERIAL WAN</text>
+<rect x="480" y="94" width="540" height="3" rx="1.5" fill="url(#accent)"/>
+<rect class="zone" x="40" y="120" width="430" height="670" rx="24"/>
+<rect class="zone" x="880" y="120" width="580" height="670" rx="24"/>
+<text class="zhead" x="62" y="152">SITE A</text><text class="zsub" x="448" y="152" text-anchor="end">LAN A 10.0.1.0/24</text>
+<text class="zhead" x="902" y="152">SITE B &amp; SITE C</text><text class="zsub" x="1438" y="152" text-anchor="end">LAN B 10.0.2.0/24 · LAN C 10.0.3.0/24</text>
+<text class="zhead" x="675" y="152" text-anchor="middle" style="fill:#fb923c">WAN · STATIC ROUTES ONLY</text>
+<line class="wan" x1="255" y1="300" x2="1170" y2="300"/>
+<line class="lA" x1="255" y1="300" x2="255" y2="500"/>
+<line class="lA" x1="255" y1="500" x2="255" y2="680"/>
+<line class="trk" x1="1170" y1="300" x2="1170" y2="500"/>
+<line class="lB" x1="1170" y1="500" x2="1020" y2="680"/>
+<line class="lC" x1="1170" y1="500" x2="1320" y2="680"/>
+<use xlink:href="#rtr" x="255" y="300"/><use xlink:href="#rtr" x="1170" y="300"/>
+<use xlink:href="#sw" x="255" y="500"/><use xlink:href="#sw" x="1170" y="500"/>
+<use xlink:href="#vpc" x="255" y="680"/>
+<use xlink:href="#vpc" x="1020" y="680"/>
+<use xlink:href="#vpc" x="1320" y="680"/>
+<g class="up">
+<circle cx="287.0" cy="300.0" r="4.5"/>
+<circle cx="1138.0" cy="300.0" r="4.5"/>
+<circle cx="255.0" cy="332.0" r="4.5"/>
+<circle cx="255.0" cy="478.0" r="4.5"/>
+<circle cx="255.0" cy="522.0" r="4.5"/>
+<circle cx="255.0" cy="658.0" r="4.5"/>
+<circle cx="1170.0" cy="332.0" r="4.5"/>
+<circle cx="1170.0" cy="478.0" r="4.5"/>
+<circle cx="1151.7" cy="522.0" r="4.5"/>
+<circle cx="1038.3" cy="658.0" r="4.5"/>
+<circle cx="1188.3" cy="522.0" r="4.5"/>
+<circle cx="1301.7" cy="658.0" r="4.5"/>
+</g>
+<rect x="346.0" y="283.0" width="108" height="34" rx="8" fill="#08222a" stroke="#fb923c" stroke-width="1.5"/>
+<text class="ppt" x="400.0" y="296.0" text-anchor="middle">Se0/0</text>
+<text class="pip" x="400.0" y="310.0" text-anchor="middle" fill="#fb923c">10.0.254.1/30</text>
+<rect x="896.0" y="283.0" width="108" height="34" rx="8" fill="#08222a" stroke="#fb923c" stroke-width="1.5"/>
+<text class="ppt" x="950.0" y="296.0" text-anchor="middle">Se0/0</text>
+<text class="pip" x="950.0" y="310.0" text-anchor="middle" fill="#fb923c">10.0.254.2/30</text>
+<rect x="580.0" y="281.0" width="190" height="38" rx="10" fill="#08222a" stroke="#fb923c" stroke-width="1.8"/>
+<path transform="translate(602.0,300.0)" d="M4 -13 L-8 3 H-1 L-4 13 L8 -3 H1 Z" fill="#fb923c"/>
+<text class="pip" x="687.0" y="297.0" text-anchor="middle" fill="#fb923c">10.0.254.0/30</text>
+<text class="ppt" x="687.0" y="311.0" text-anchor="middle">Serial point-to-point</text>
+<rect x="201.0" y="345.0" width="108" height="34" rx="8" fill="#08222a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text class="ppt" x="255.0" y="358.0" text-anchor="middle">Gi0/0</text>
+<text class="pip" x="255.0" y="372.0" text-anchor="middle" fill="#2dd4bf">10.0.1.1/24</text>
+<rect x="201.0" y="423.0" width="108" height="34" rx="8" fill="#08222a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text class="ppt" x="255.0" y="436.0" text-anchor="middle">Gi0/0</text>
+<text class="pip" x="255.0" y="450.0" text-anchor="middle" fill="#2dd4bf">uplink to R1</text>
+<rect x="197.0" y="573.0" width="116" height="34" rx="8" fill="#08222a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text class="ppt" x="255.0" y="586.0" text-anchor="middle">Gi0/1 · eth0</text>
+<text class="pip" x="255.0" y="600.0" text-anchor="middle" fill="#2dd4bf">10.0.1.0/24</text>
+<rect x="1085.0" y="345.0" width="170" height="50" rx="8" fill="#08222a" stroke="#e879f9" stroke-width="1.5"/>
+<text class="ppt" x="1170.0" y="361.0" text-anchor="middle">Gi0/0 · 802.1Q trunk</text>
+<text class="pip" x="1170.0" y="374.0" text-anchor="middle" fill="#e879f9">.10  10.0.2.1/24</text>
+<text class="pip" x="1170.0" y="388.0" text-anchor="middle" fill="#e879f9">.20  10.0.3.1/24</text>
+<rect x="1116.0" y="428.0" width="108" height="34" rx="8" fill="#08222a" stroke="#e879f9" stroke-width="1.5"/>
+<text class="ppt" x="1170.0" y="441.0" text-anchor="middle">Gi0/0 · trunk</text>
+<text class="pip" x="1170.0" y="455.0" text-anchor="middle" fill="#e879f9">VLAN 10, 20</text>
+<rect x="1034.0" y="573.0" width="122" height="34" rx="8" fill="#08222a" stroke="#38bdf8" stroke-width="1.5"/>
+<text class="ppt" x="1095.0" y="586.0" text-anchor="middle">Gi0/1 · VLAN 10</text>
+<text class="pip" x="1095.0" y="600.0" text-anchor="middle" fill="#38bdf8">10.0.2.0/24</text>
+<rect x="1184.0" y="573.0" width="122" height="34" rx="8" fill="#08222a" stroke="#a3e635" stroke-width="1.5"/>
+<text class="ppt" x="1245.0" y="586.0" text-anchor="middle">Gi0/2 · VLAN 20</text>
+<text class="pip" x="1245.0" y="600.0" text-anchor="middle" fill="#a3e635">10.0.3.0/24</text>
+<g text-anchor="middle"><text class="tag" x="255" y="210">Cisco IOSv 15.9</text><text class="dev" x="255" y="234">R1</text><text class="role" x="255" y="252">Edge Router · Site A</text></g>
+<g text-anchor="middle"><text class="tag" x="1170" y="210">Cisco IOSv 15.9</text><text class="dev" x="1170" y="234">R2</text><text class="role" x="1170" y="252">Edge Router · Sites B &amp; C</text></g>
+<text class="dev" x="312" y="494" style="font-size:16px">SW1</text><text class="role" x="312" y="510">Access Switch</text><text class="role" x="312" y="526" style="fill:#5eead4">Layer 2 only</text>
+<text class="dev" x="1227" y="494" style="font-size:16px">SW2</text><text class="role" x="1227" y="510">Access Switch</text><text class="role" x="1227" y="526" style="fill:#5eead4">Layer 2 only</text>
+<g text-anchor="middle"><text class="dev" x="255" y="728" style="font-size:15px">PC1 · Site A</text><text class="pip" x="255" y="744" fill="#2dd4bf">10.0.1.10/24</text><text class="role" x="255" y="760" style="font-size:11px">GW 10.0.1.1</text><text class="tag" x="255" y="776" style="fill:#86efac">VPCS</text></g>
+<g text-anchor="middle"><text class="dev" x="1020" y="728" style="font-size:15px">PC2 · Site B</text><text class="pip" x="1020" y="744" fill="#38bdf8">10.0.2.10/24</text><text class="role" x="1020" y="760" style="font-size:11px">GW 10.0.2.1</text><text class="tag" x="1020" y="776" style="fill:#86efac">VPCS</text></g>
+<g text-anchor="middle"><text class="dev" x="1320" y="728" style="font-size:15px">PC3 · Site C</text><text class="pip" x="1320" y="744" fill="#a3e635">10.0.3.10/24</text><text class="role" x="1320" y="760" style="font-size:11px">GW 10.0.3.1</text><text class="tag" x="1320" y="776" style="fill:#86efac">VPCS</text></g>
+<rect class="card" x="520" y="400" width="340" height="104" rx="14"/>
+<text class="ch" x="540" y="424">R1  ·  STATIC ROUTES</text>
+<text class="cm" x="540" y="448">ip route 10.0.2.0 255.255.255.0 10.0.254.2</text>
+<text class="cm" x="540" y="468">ip route 10.0.3.0 255.255.255.0 10.0.254.2</text>
+<text class="cn" x="540" y="490">Connected: 10.0.1.0/24 (Gi0/0) · 10.0.254.0/30</text>
+<rect class="card" x="520" y="530" width="340" height="104" rx="14"/>
+<text class="ch" x="540" y="554">R2  ·  STATIC ROUTES</text>
+<text class="cm" x="540" y="578">ip route 10.0.1.0 255.255.255.0 10.0.254.1</text>
+<text class="cn" x="540" y="600">Connected: 10.0.2.0/24 (Gi0/0.10)</text>
+<text class="cn" x="540" y="618">10.0.3.0/24 (Gi0/0.20) · 10.0.254.0/30</text>
+<rect class="card" x="40" y="820" width="560" height="74" rx="14"/>
+<text class="ch" x="62" y="842">LEGEND</text>
+<line class="wan" x1="62" y1="870" x2="94" y2="870"/><text class="ct" x="104" y="874">Serial WAN</text>
+<line class="trk" x1="210" y1="870" x2="242" y2="870"/><text class="ct" x="252" y="874">802.1Q trunk</text>
+<line class="lA" x1="370" y1="870" x2="388" y2="870"/><line class="lB" x1="392" y1="870" x2="410" y2="870"/><line class="lC" x1="414" y1="870" x2="432" y2="870"/><text class="ct" x="442" y="874">Access LANs A / B / C</text>
+<rect class="card" x="620" y="820" width="840" height="74" rx="14"/>
+<text class="ch" x="642" y="842">BASELINE HARDENING</text>
+<text class="ct" x="642" y="862">SSH v2 only · enable secret · MOTD banner · no ip source-route · 5-minute exec-timeout on console / VTY</text>
+<text class="ct" x="642" y="880">ACL_IN on R1 Gi0/0 (inbound) · ACL_IN_WAN on R2 Se0/0 (inbound)</text>
+<text class="foot" x="750" y="925" text-anchor="middle">Source: Enterprise Infra &amp; Cloud Labs · CCNA Lab: Configuring Static Routing and Basic IPv4 on Cisco IOS (Section 2)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ODM5MjlhOS1mMmZiLTQzZjgtOTA5Yy04YzI5OTYyNmRkNzgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMZT9mVFz1jmq5fZt8N8hdcAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ODc0ZDU2My0zYmIzLTRhMmUtOWExNS04NzRhMjhiNzU1MjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNofptqZYZg7GIV6yrQeIMgQwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg4WBpnX10N1BdKmXalvKonDS93JPUgOPcKD95dp/3aqukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNKZttsJKQ1femMSe6aSCEgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH/3a//0s0gzv3AFqShGNt112JcC/dUYud0Rw4+xGdsrZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTRkZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc4MzkyOWE5LWYyZmItNDNmOC05MDljLThjMjk5NjI2ZGQ3OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc2OWNkNmZhLTM1ZDYtNDhhNi04ZjI5LTM4ZTBhYTA2NzBmN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDhYGmdfXQ3UF0qZdqW8qicNL3ck9SA49woP3l2n/dqq6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglOt3nDpv8YxZVFf5R0djeAwaVsQQy6pcucBEohGq0VKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg24otY9BReoCB0Ust3t6TzFpMWE3sIGA/HYivh15Ngsx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOQxA5Xih0phTaCgZ+A7R7WKHZmNi3magFnBn8c4ayWOiOf8VmmHmadxtNQ+jV/2+MRiEYap0XXJ5+jrm7XCrYM=</c2pa:manifest></metadata></svg>
