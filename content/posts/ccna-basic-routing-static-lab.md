@@ -43,21 +43,7 @@ By the end of the lab you will have a **fully functional, statically routed IPv4
 
 The topology below models a **three‑site branch office** connected via two routers. Each site hosts a single LAN segment with a Windows or Linux client. All devices run **Cisco IOSv** (router) and **VPCS** (host). The design deliberately avoids dynamic routing protocols to focus on static routing fundamentals.
 
-```mermaid
-graph LR
-    R1["Router R1 (IOSv)"] -->|Serial0/0| R2["Router R2 (IOSv)"]
-    R1 -->|Gig0/0| SW1["Switch S1 (Ethernet)"]
-    R2 -->|Gig0/0| SW2["Switch S2 (Ethernet)"]
-    SW1 --> PC1["PC1 (VPCS)"]
-    SW2 --> PC2["PC2 (VPCS)"]
-    SW2 --> PC3["PC3 (VPCS)"]
-    classDef router fill:#ffcc00,stroke:#333,stroke-width:2px;
-    classDef switch fill:#cce5ff,stroke:#333,stroke-width:2px;
-    classDef pc fill:#e2ffe2,stroke:#333,stroke-width:2px;
-    class R1,R2 router;
-    class SW1,SW2 switch;
-    class PC1,PC2,PC3 pc;
-```
+![Enterprise Architecture Topology](/images/static-routing-lab-topology.svg)
 
 ### 2.1 Topology Description
 | Device | Role | Interface(s) | IP Address (IPv4) | Notes |
