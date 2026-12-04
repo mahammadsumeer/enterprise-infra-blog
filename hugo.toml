@@ -49,3 +49,8 @@ enableRobotsTXT = true
   name = "Privacy Policy"
   url = "/privacy-policy/"
   weight = 6
+
+[params.cover]
+  hidden = false
+  hiddenInList = false
+  hiddenInSingle = true
