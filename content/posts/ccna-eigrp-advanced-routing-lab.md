@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/eigrp-advanced-lab-topology.svg"
 title: "CCNA Lab: Implementing EIGRP Advanced Features, Stub Routing, and Route Summarization"
 date: "2026-11-19"
 draft: false
