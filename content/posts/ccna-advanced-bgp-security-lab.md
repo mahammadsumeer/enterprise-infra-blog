@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/bgp-security-lab-topology.svg"
 title: "CCNA Expert Lab: BGP Route Filtering, Communities, and Secure BGP Sessions"
 date: "2026-11-30"
 draft: false
