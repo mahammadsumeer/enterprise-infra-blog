@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/azure-secure-aks-topology.svg"
 title: "Azure Lab: Secure AKS Deployment with Azure Policy, Key Vault Integration, and CI/CD"
 date: "2026-11-24"
 draft: false
