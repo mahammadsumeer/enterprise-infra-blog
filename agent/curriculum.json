@@ -213,7 +213,7 @@
     "level": "Beginner",
     "slug": "azure-vm-deployment-azure-cli-lab",
     "title": "Azure Lab: Deploying Windows and Linux VMs via Azure CLI with Managed Disks",
-    "done": false
+    "done": true
   },
   {
     "id": 28,
