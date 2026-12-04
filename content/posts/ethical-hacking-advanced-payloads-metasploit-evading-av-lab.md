@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/metasploit-enterprise-eve-ng-topology.svg"
 title: "Ethical Hacking Lab: Crafting Advanced Metasploit Payloads, AV Evasion, and Post-Exploitation"
 date: "2026-11-22"
 draft: false
