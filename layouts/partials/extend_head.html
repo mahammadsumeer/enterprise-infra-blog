@@ -1,17 +1,17 @@
 <style>
 @media(min-width:680px){
-  article.post-entry:has(>figure.entry-cover){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;column-gap:20px!important;align-items:center!important}
-  article.post-entry:has(>figure.entry-cover)>figure.entry-cover{grid-column:1!important;grid-row:1/span 4!important;width:220px!important;margin:0!important}
-  article.post-entry:has(>figure.entry-cover)>.entry-header,
-  article.post-entry:has(>figure.entry-cover)>.entry-content,
-  article.post-entry:has(>figure.entry-cover)>.entry-footer{grid-column:2!important}
+  article.post-entry:has(>figure.entry-cover), article.tag-entry:has(>figure.entry-cover){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;column-gap:20px!important;align-items:center!important}
+  article.post-entry:has(>figure.entry-cover)>figure.entry-cover, article.tag-entry:has(>figure.entry-cover)>figure.entry-cover{display:block!important;grid-column:1!important;grid-row:1/span 4!important;width:220px!important;margin:0!important}
+  article.post-entry:has(>figure.entry-cover)>.entry-header, article.post-entry:has(>figure.entry-cover)>.entry-content, article.post-entry:has(>figure.entry-cover)>.entry-footer,
+  article.tag-entry:has(>figure.entry-cover)>.entry-header, article.tag-entry:has(>figure.entry-cover)>.entry-content, article.tag-entry:has(>figure.entry-cover)>.entry-footer{grid-column:2!important}
 }
-article.post-entry>figure.entry-cover img{display:block!important;width:220px!important;height:145px!important;object-fit:contain!important;background:transparent!important;border-radius:8px!important;border:1px solid var(--border)!important;padding:4px!important}
+article.post-entry>figure.entry-cover, article.tag-entry>figure.entry-cover{display:block!important}
+article.post-entry>figure.entry-cover img, article.tag-entry>figure.entry-cover img{display:block!important;width:220px!important;height:145px!important;object-fit:contain!important;background:transparent!important;border-radius:8px!important;border:1px solid var(--border)!important;padding:4px!important}
 article.post-single>figure.entry-cover{display:none!important}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
-  document.querySelectorAll("article.post-entry figure.entry-cover img").forEach(function(i){
+  document.querySelectorAll("article.post-entry figure.entry-cover img, article.tag-entry figure.entry-cover img").forEach(function(i){
     i.removeAttribute("loading"); i.decoding="sync"; var s=i.src; i.src=""; i.src=s;
   });
 });
