@@ -636,3 +636,6 @@ Congratulations! You have now built a **production‑grade BGP lab** that demons
 
 
 ![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
+
+
+![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
