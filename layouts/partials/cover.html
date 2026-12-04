@@ -1,14 +1,46 @@
 {{- $ctx := .cxt | default . -}}
 {{- if $ctx.IsPage -}}
+{{- $slug := "" -}}
+{{- with $ctx.File }}{{ $slug = .ContentBaseName }}{{ end -}}
+{{- $p1 := printf "static/images/topologies/%s.svg" $slug -}}
+{{- $p2 := printf "static/images/%s.svg" $slug -}}
 {{- $svgs := findRE "/images/[a-zA-Z0-9_./-]+\.svg" $ctx.RawContent 1 -}}
 {{- $img := "" -}}
-{{- if gt (len $svgs) 0 -}}
+
+{{- if and $slug (fileExists $p1) -}}
+  {{- $img = (printf "/images/topologies/%s.svg" $slug) | absURL -}}
+{{- else if and $slug (fileExists $p2) -}}
+  {{- $img = (printf "/images/%s.svg" $slug) | absURL -}}
+{{- else if gt (len $svgs) 0 -}}
   {{- $img = (index $svgs 0) | absURL -}}
 {{- else if $ctx.Params.cover.image -}}
   {{- $img = $ctx.Params.cover.image | absURL -}}
 {{- end -}}
+
 {{- if $img -}}
-<style>@media(min-width:680px){article.post-entry:has(>figure.entry-cover){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;column-gap:20px!important;align-items:center!important}article.post-entry:has(>figure.entry-cover)>figure.entry-cover{grid-column:1!important;grid-row:1/span 4!important;width:220px!important;margin:0!important}article.post-entry:has(>figure.entry-cover)>.entry-header,article.post-entry:has(>figure.entry-cover)>.entry-content,article.post-entry:has(>figure.entry-cover)>.entry-footer{grid-column:2!important}}article.post-entry>figure.entry-cover img{width:220px!important;height:145px!important;object-fit:contain!important;background:transparent!important;border-radius:8px!important;border:1px solid var(--border)!important;padding:4px!important}</style>
+<style>
+@media(min-width:680px){
+  article.post-entry:has(>figure.entry-cover){display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;column-gap:20px!important;align-items:center!important}
+  article.post-entry:has(>figure.entry-cover)>figure.entry-cover{grid-column:1!important;grid-row:1/span 4!important;width:220px!important;margin:0!important}
+  article.post-entry:has(>figure.entry-cover)>.entry-header,
+  article.post-entry:has(>figure.entry-cover)>.entry-content,
+  article.post-entry:has(>figure.entry-cover)>.entry-footer{grid-column:2!important}
+}
+article.post-entry>figure.entry-cover img{width:220px!important;height:145px!important;object-fit:contain!important;background:transparent!important;border-radius:8px!important;border:1px solid var(--border)!important;padding:4px!important}
+article.post-single>figure.entry-cover img{width:100%!important;max-height:460px!important;object-fit:contain!important;background:transparent!important;border-radius:10px!important;border:1px solid var(--border)!important;padding:6px!important}
+</style>
 <figure class="entry-cover"><img loading="lazy" src="{{ $img }}" alt="{{ $ctx.Title }}" /></figure>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var single=document.querySelector("article.post-single");
+  if(!single)return;
+  single.querySelectorAll("pre code").forEach(function(c){
+    var t=(c.textContent||"").trim();
+    if(t.startsWith("graph ")||t.startsWith("flowchart ")||t.startsWith("sequenceDiagram")){
+      var pre=c.closest("pre"); if(pre) pre.style.display="none";
+    }
+  });
+});
+</script>
 {{- end -}}
 {{- end -}}
