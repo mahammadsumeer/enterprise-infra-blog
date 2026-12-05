@@ -221,7 +221,7 @@
     "level": "Intermediate",
     "slug": "gcp-vpc-peering-cloud-armor-lab",
     "title": "GCP Lab: VPC Peering with Cloud Armor Security Policies for Web Apps",
-    "done": false
+    "done": true
   },
   {
     "id": 29,
