@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/zero-trust-network-segmentation-topology.svg"
 title: "Cyber Security Foundations: Linux Hardening, Stateful Firewalls & Zero-Trust Segmentation Lab"
 date: "2026-11-11"
 draft: false
@@ -47,54 +49,7 @@ The following diagram visualises the **Zero‑Trust Segmented Network** we will 
 
 All traffic between zones must be **mutually authenticated** using WireGuard and **policy‑driven** by OVS flow tables. The host `fw01` runs nftables as a stateful perimeter firewall and also hosts OVS bridges that enforce intra‑zone segmentation.
 
-```mermaid
-graph LR
-subgraph "Internet"
-    I["Internet"]
-end
-subgraph "Perimeter"
-    FW["fw01 (Ubuntu)"]
-end
-subgraph "DMZ Zone"
-    DMZ1["dmz01 (Ubuntu)"]
-    DMZ2["dmz02 (Ubuntu)"]
-end
-subgraph "Application Zone"
-    APP1["app01 (Ubuntu)"]
-    APP2["app02 (Ubuntu)"]
-end
-subgraph "Management Zone"
-    MGMT1["mgmt01 (Ubuntu)"]
-    MGMT2["mgmt02 (Ubuntu)"]
-end
-    I --> FW
-    FW --> DMZ1
-    FW --> DMZ2
-    FW --> APP1
-    FW --> APP2
-    FW --> MGMT1
-    FW --> MGMT2
-    %% OVS bridges (logical)
-    FW --> OVS1["br-dmz (OVS)"]
-    FW --> OVS2["br-app (OVS)"]
-    FW --> OVS3["br-mgmt (OVS)"]
-    OVS1 --> DMZ1
-    OVS1 --> DMZ2
-    OVS2 --> APP1
-    OVS2 --> APP2
-    OVS3 --> MGMT1
-    OVS3 --> MGMT2
-    %% WireGuard tunnels (mutual auth)
-    DMZ1 --> WG1["wg0 (WireGuard)"]
-    DMZ2 --> WG1
-    APP1 --> WG2["wg0 (WireGuard)"]
-    APP2 --> WG2
-    MGMT1 --> WG3["wg0 (WireGuard)"]
-    MGMT2 --> WG3
-    WG1 --> WG2
-    WG2 --> WG3
-    WG3 --> WG1
-```
+![Enterprise Architecture Topology](/images/zero-trust-network-segmentation-topology.svg)
 
 **Key points to notice:**
 
