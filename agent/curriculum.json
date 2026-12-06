@@ -229,7 +229,7 @@
     "level": "Beginner",
     "slug": "devops-docker-compose-ci-pipeline-lab",
     "title": "DevOps Lab: Building Multi-Container Application with Docker Compose and CI Pipeline using GitHub Actions",
-    "done": false
+    "done": true
   },
   {
     "id": 30,
