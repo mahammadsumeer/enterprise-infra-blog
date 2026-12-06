@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/gcp-vpc-peering-cloud-armor-lab.svg"
 title: "GCP Lab: VPC Peering with Cloud Armor Security Policies for Web Apps"
 date: "2026-12-05"
 draft: false
@@ -37,35 +39,7 @@ By the end of the lab you will have a reproducible Terraform module (open‑sour
 
 The diagram below visualises the logical flow of traffic, security controls, and the separation of duties across two GCP projects.
 
-```mermaid
-graph LR
-    subgraph "Project: web-frontend"
-        A["Client (Browser)"] --> B["External HTTP(S) LB"]
-        B --> C["Cloud Armor Policy"]
-        C --> D["Managed Instance Group (Web VM)"]
-        D --> E["Cloud NAT"]
-        E --> F["VPC (web‑vpc)"]
-    end
-
-    subgraph "Project: backend-services"
-        G["VPC (backend‑vpc)"] --> H["Private Service Connect (PSC) Endpoint"]
-        H --> I["Cloud Run (API)"]
-        I --> J["Cloud SQL (PostgreSQL)"]
-    end
-
-    F -- Peering --> G
-    D -- Outbound API Calls --> H
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#bbf,stroke:#333,stroke-width:2px
-    style C fill:#ffb,stroke:#333,stroke-width:2px
-    style D fill:#bfb,stroke:#333,stroke-width:2px
-    style E fill:#ddf,stroke:#333,stroke-width:2px
-    style F fill:#cce,stroke:#333,stroke-width:2px
-    style G fill:#cce,stroke:#333,stroke-width:2px
-    style H fill:#ffb,stroke:#333,stroke-width:2px
-    style I fill:#bfb,stroke:#333,stroke-width:2px
-    style J fill:#fdd,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/gcp-vpc-peering-cloud-armor-lab.svg)
 
 **Key points illustrated:**
 
