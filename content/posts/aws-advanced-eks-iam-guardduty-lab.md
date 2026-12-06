@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/aws-advanced-eks-iam-guardduty-lab.svg"
 title: "AWS Lab: Secure EKS Cluster with IAM Roles for Service Accounts and GuardDuty Integration"
 date: "2026-12-03"
 draft: false
@@ -40,32 +42,7 @@ By the end of the lab you will have a fully functional, secure EKS cluster that 
 
 The diagram below captures the logical flow of traffic, IAM boundaries, and security services that will be built. It reflects a typical enterprise‑grade deployment where the EKS control plane is **fully managed** (no public IP) and worker nodes reside in **private subnets**.
 
-```mermaid
-graph TD
-    A["Developer Workstation (macOS/Linux)"] --> B["AWS CLI / eksctl"]
-    B --> C["CloudFormation / Terraform"]
-    C --> D["VPC (10.0.0.0/16)"]
-    D --> E["Public Subnet (10.0.1.0/24)"]
-    D --> F["Private Subnet A (10.0.2.0/24)"]
-    D --> G["Private Subnet B (10.0.3.0/24)"]
-    E --> H["NAT Gateway"]
-    H --> F
-    H --> G
-    F --> I["EKS Worker Nodes (t3.medium)"]
-    G --> I
-    I --> J["Kubernetes Pods"]
-    J --> K["IRSA: Service Account \"app-sa\""]
-    K --> L["AWS IAM Role \"AppReadOnly\""]
-    L --> M["AWS S3 Bucket (data‑store)"]
-    L --> N["AWS DynamoDB Table (metadata)"]
-    D --> O["GuardDuty Detector"]
-    O --> P["GuardDuty Findings"]
-    P --> Q["SNS Topic \"gd‑findings\""]
-    Q --> R["Lambda Function \"gd‑forward\""]
-    R --> S["Slack Channel \"#security‑alerts\""]
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style S fill:#bbf,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/aws-advanced-eks-iam-guardduty-lab.svg)
 
 **Key points illustrated:**
 
