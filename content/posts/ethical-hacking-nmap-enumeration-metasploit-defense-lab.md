@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/ethical-hacking-nmap-metasploit-topology.svg"
 title: "Ethical Hacking Lab: Active Reconnaissance with Nmap, Vulnerability Analysis & Blue-Team Patching"
 date: "2026-11-11"
 draft: false
@@ -50,32 +52,7 @@ The following diagram models a **three‑zone** enterprise network:
 
 All traffic between zones is filtered by an **Open vSwitch** bridge acting as a virtual router with **iptables** ACLs. The lab runs entirely on a single physical workstation; each node is a Docker container or a lightweight VM.
 
-```mermaid
-graph TD
-    A["Attacker Workstation (Kali Linux)"] --> B["OVS Bridge (br0)"]
-    B --> C["DMZ Router (Linux iptables)"]
-    C --> D["Web Server (Apache)"]
-    C --> E["WordPress VM (Ubuntu)"]
-    B --> F["Internal Router (Linux iptables)"]
-    F --> G["App Server (Tomcat)"]
-    F --> H["Database Server (PostgreSQL)"]
-    F --> I["SOC Server (ELK)"]
-    B --> J["Management Router (Linux iptables)"]
-    J --> K["Automation Host (Terraform/Ansible)"]
-    J --> L["Vuln Scan Server (OpenVAS)"]
-    style A fill:#ffcccc,stroke:#333,stroke-width:2px
-    style B fill:#e6e6e6,stroke:#333,stroke-width:2px
-    style C fill:#ffeb99,stroke:#333,stroke-width:2px
-    style D fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style E fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style F fill:#ffeb99,stroke:#333,stroke-width:2px
-    style G fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style H fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style I fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style J fill:#ffeb99,stroke:#333,stroke-width:2px
-    style K fill:#c2f0c2,stroke:#333,stroke-width:2px
-    style L fill:#c2f0c2,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/ethical-hacking-nmap-metasploit-topology.svg)
 
 ### 2.1 IP Addressing Scheme
 | Zone | Hostname | Interface | IPv4 | IPv6 (optional) |
