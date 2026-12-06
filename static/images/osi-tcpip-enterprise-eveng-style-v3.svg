@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f4f7fb"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3d9ed0"/><stop offset="1" stop-color="#17628f"/></linearGradient>
+ <linearGradient id="switch" x2="0" y2="1"><stop stop-color="#3d9fc8"/><stop offset="1" stop-color="#155c83"/></linearGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#456078" flood-opacity=".2"/></filter>
+ <style>
+ .heading{font:700 30px Arial,sans-serif;fill:#162d43}.subtitle{font:14px Arial,sans-serif;fill:#526b80}
+ .zone{fill:#fff;stroke:#172b3d;stroke-width:3}.zoneTitle{font:700 18px Arial,sans-serif;fill:#19364f}
+ .device{fill:#fff;stroke:#9aabba;stroke-width:1.5;filter:url(#soft)}
+ .deviceName{font:700 16px Arial,sans-serif;fill:#172d40}.desc{font:12px Arial,sans-serif;fill:#52697d}
+ .ip{font:12px 'Courier New',monospace;fill:#152e42}.small{font:11px Arial,sans-serif;fill:#52697d}
+ .link{stroke:#2479ae;stroke-width:3;fill:none}.trunk{stroke:#d28a23;stroke-width:5;fill:none}
+ .tag{fill:#e4f2fb;stroke:#9dc8e0;stroke-width:1}.tagText{font:700 11px Arial,sans-serif;fill:#16547b}
+ .router{fill:#fff;stroke:#2479ae;stroke-width:2}.port{fill:#e7f4fb;stroke:#3985b0;stroke-width:1}
+ .warn{fill:#fff4e8;stroke:#d18a32;stroke-width:1.5}
+ </style>
+</defs>
+<rect width="1800" height="1180" fill="url(#paper)"/>
+<text x="900" y="42" text-anchor="middle" class="heading">ENTERPRISE INFRASTRUCTURE • OSI / TCP-IP PACKET ENCAPSULATION LAB</text>
+<text x="900" y="68" text-anchor="middle" class="subtitle">EVE-NG inspired logical topology • FRRouting • Open vSwitch • VLAN segmentation • Wireshark packet analysis</text>
+
+<!-- Internet edge zone -->
+<rect x="35" y="92" width="1730" height="205" rx="5" class="zone"/>
+<text x="62" y="123" class="zoneTitle">INTERNET EDGE • SIMULATED ISP</text>
+<!-- cloud icon -->
+<g transform="translate(190 157)">
+ <path d="M28 70C-1 70-5 34 21 25C28-4 73-8 87 18C119 6 146 27 137 55C161 76 140 94 116 94H34C9 94 7 76 28 70Z" fill="#d9edf9" stroke="#478bb6" stroke-width="2"/>
+ <path d="M42 50h62m-18-17 18 17-18 17" fill="none" stroke="#2479ae" stroke-width="3"/>
+ <text x="70" y="120" text-anchor="middle" class="deviceName">INTERNET / NAT</text>
+ <text x="70" y="137" text-anchor="middle" class="small">Upstream network</text>
+</g>
+<!-- ISP router -->
+<g transform="translate(560 155)">
+ <rect width="300" height="112" rx="8" class="device"/>
+ <g transform="translate(18 22)" class="router">
+  <circle cx="36" cy="32" r="29"/><path d="M36 7v50M11 32h50M18 14l36 36M54 14L18 50" stroke="#2479ae" stroke-width="2" fill="none"/>
+  <path d="M36 7l-5 8h10zM61 32l-8-5v10zM36 57l-5-8h10zM11 32l8-5v10z" fill="#2479ae"/>
+ </g>
+ <text x="105" y="31" class="deviceName">vm-isp</text><text x="105" y="51" class="desc">Simulated ISP edge router</text>
+ <text x="105" y="75" class="ip">eth0: NAT / Internet</text><text x="105" y="94" class="ip">eth1: 10.0.30.254/24*</text>
+</g>
+<!-- enterprise router -->
+<g transform="translate(1110 155)">
+ <rect width="350" height="112" rx="8" class="device"/>
+ <g transform="translate(18 22)" class="router">
+  <circle cx="36" cy="32" r="29"/><path d="M36 7v50M11 32h50M18 14l36 36M54 14L18 50" stroke="#2479ae" stroke-width="2" fill="none"/>
+  <path d="M36 7l-5 8h10zM61 32l-8-5v10zM36 57l-5-8h10zM11 32l8-5v10z" fill="#2479ae"/>
+ </g>
+ <text x="105" y="31" class="deviceName">vm-router • FRR</text><text x="105" y="51" class="desc">Enterprise Layer-3 router / Zebra</text>
+ <text x="105" y="75" class="ip">eth0: 203.0.113.2/30</text><text x="105" y="94" class="ip">eth1: see addressing note*</text>
+</g>
+<path d="M330 213H555" class="link"/><text x="443" y="198" text-anchor="middle" class="small">NAT uplink</text>
+<path d="M860 213H1105" class="link"/><text x="980" y="198" text-anchor="middle" class="ip">203.0.113.0/30</text>
+<rect x="890" y="224" width="190" height="25" rx="12" class="tag"/><text x="985" y="241" text-anchor="middle" class="tagText">ISP .1 ↔ ROUTER .2</text>
+
+<!-- core fabric zone -->
+<rect x="35" y="325" width="1730" height="360" rx="5" class="zone"/>
+<text x="62" y="357" class="zoneTitle">CAMPUS CORE • LAYER 2 SWITCHING &amp; VLAN TRANSPORT</text>
+<!-- Core switch icon -->
+<g transform="translate(680 405)">
+ <rect width="430" height="120" rx="9" class="device"/>
+ <g transform="translate(24 19)">
+  <rect x="0" y="0" width="76" height="68" rx="7" fill="#176b9d" stroke="#0e4d75" stroke-width="2"/>
+  <rect x="5" y="5" width="66" height="58" rx="4" fill="#2588b9" stroke="#78c7e8" stroke-width="1"/>
+  <g stroke="#eaf8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path d="M38 17V51M21 34H55"/>
+   <path d="M32 23l6-7 6 7M32 45l6 7 6-7M27 28l-7 6 7 6M49 28l7 6-7 6"/>
+  </g>
+  <circle cx="64" cy="56" r="2.5" fill="#9bf0c1"/>
+ </g>
+ <text x="132" y="34" class="deviceName">vm-ovs-core • br-core</text><text x="132" y="57" class="desc">Open vSwitch core bridge</text>
+ <text x="132" y="82" class="ip">L2 switching • trunk to vm-router</text><text x="132" y="102" class="ip">Patch port: trunk0 ↔ trunk1</text>
+</g>
+<!-- Access switch -->
+<g transform="translate(680 555)">
+ <rect width="430" height="100" rx="9" class="device"/>
+ <g transform="translate(24 19)">
+  <rect x="0" y="0" width="76" height="68" rx="7" fill="#176b9d" stroke="#0e4d75" stroke-width="2"/>
+  <rect x="5" y="5" width="66" height="58" rx="4" fill="#2588b9" stroke="#78c7e8" stroke-width="1"/>
+  <g stroke="#eaf8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path d="M38 17V51M21 34H55"/>
+   <path d="M32 23l6-7 6 7M32 45l6 7 6-7M27 28l-7 6 7 6M49 28l7 6-7 6"/>
+  </g>
+  <circle cx="64" cy="56" r="2.5" fill="#9bf0c1"/>
+ </g>
+ <text x="132" y="34" class="deviceName">vm-ovs-access • br-access</text><text x="132" y="57" class="desc">Open vSwitch access bridge</text>
+ <text x="132" y="81" class="ip">VLAN 10 / VLAN 20 / VLAN 30</text>
+</g>
+<!-- router to core link -->
+<path d="M1285 267V385H895V400" class="trunk"/>
+<rect x="1120" y="305" width="260" height="27" rx="12" class="tag"/><text x="1250" y="323" text-anchor="middle" class="tagText">vm-router eth1 ↔ br-core eth0</text>
+<!-- Core to access patch -->
+<path d="M895 525V550" class="trunk"/><text x="910" y="543" class="small">OVS patch trunk0 / trunk1</text>
+<!-- vlan chips -->
+<g transform="translate(90 405)">
+ <rect width="470" height="68" rx="7" fill="#e9f5fc" stroke="#3b91bf" stroke-width="1.5"/>
+ <rect width="9" height="68" rx="4" fill="#2588bd"/><text x="27" y="27" class="deviceName">VLAN 10 • CLIENT</text><text x="27" y="49" class="ip">10.0.10.0/24 • Gateway 10.0.10.1</text>
+ <rect x="0" y="86" width="470" height="68" rx="7" fill="#e8f7f2" stroke="#38a58d" stroke-width="1.5"/>
+ <rect x="0" y="86" width="9" height="68" rx="4" fill="#38a58d"/><text x="27" y="113" class="deviceName">VLAN 20 • SERVERS</text><text x="27" y="135" class="ip">10.0.20.0/24 • Gateway 10.0.20.1</text>
+ <rect x="0" y="172" width="470" height="68" rx="7" fill="#f1edfb" stroke="#9278c9" stroke-width="1.5"/>
+ <rect x="0" y="172" width="9" height="68" rx="4" fill="#9278c9"/><text x="27" y="199" class="deviceName">VLAN 30 • MANAGEMENT</text><text x="27" y="221" class="ip">10.0.30.0/24 • Gateway 10.0.30.1</text>
+</g>
+<path d="M560 439H675M560 525H675M560 611H675" stroke="#2479ae" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<!-- FRR interface summary -->
+<g transform="translate(1235 400)">
+ <rect width="450" height="245" rx="8" fill="#f8fbfd" stroke="#a6bac9"/>
+ <text x="22" y="32" class="deviceName">FRR ROUTING / INTERFACE MAP</text>
+ <text x="22" y="65" class="ip">eth0       203.0.113.2/30  (WAN)</text>
+ <text x="22" y="96" class="ip">vlan10     10.0.10.1/24    (Client GW)</text>
+ <text x="22" y="127" class="ip">vlan20     10.0.20.1/24    (Server GW)</text>
+ <text x="22" y="158" class="ip">vlan30     10.0.30.1/24    (Mgmt GW)</text>
+ <path d="M20 176H425" stroke="#c6d3dc"/>
+ <text x="22" y="201" class="desc">Static default route → 203.0.113.1</text>
+ <text x="22" y="222" class="desc">Inter-VLAN routing • IPv4 forwarding</text>
+</g>
+
+<!-- endpoints zone -->
+<rect x="35" y="715" width="1730" height="390" rx="5" class="zone"/>
+<text x="62" y="747" class="zoneTitle">ACCESS LAYER • ENDPOINTS, APPLICATIONS &amp; MANAGEMENT SERVICES</text>
+<!-- client zone -->
+<rect x="65" y="780" width="510" height="275" rx="5" fill="#f2f9fd" stroke="#3789b7" stroke-width="2"/>
+<rect x="65" y="780" width="510" height="40" fill="#dceff9" stroke="#3789b7"/>
+<text x="320" y="806" text-anchor="middle" class="deviceName">VLAN 10 • CLIENT WORKSTATIONS</text>
+<!-- workstation icon function repeated -->
+<g transform="translate(125 850)">
+ <rect x="0" y="0" width="112" height="67" rx="5" fill="#e8f5fc" stroke="#3989b7" stroke-width="2"/><rect x="9" y="8" width="94" height="48" fill="url(#blue)"/><path d="M56 67v13m-23 0h46" stroke="#367b9e" stroke-width="4"/>
+ <text x="56" y="103" text-anchor="middle" class="deviceName">vm-client1</text><text x="56" y="122" text-anchor="middle" class="ip">Mgmt .11/24</text><text x="56" y="140" text-anchor="middle" class="small">Data: DHCP</text>
+</g>
+<g transform="translate(390 850)">
+ <rect x="0" y="0" width="112" height="67" rx="5" fill="#e8f5fc" stroke="#3989b7" stroke-width="2"/><rect x="9" y="8" width="94" height="48" fill="url(#blue)"/><path d="M56 67v13m-23 0h46" stroke="#367b9e" stroke-width="4"/>
+ <text x="56" y="103" text-anchor="middle" class="deviceName">vm-client2</text><text x="56" y="122" text-anchor="middle" class="ip">Mgmt .12/24</text><text x="56" y="140" text-anchor="middle" class="small">Data: DHCP</text>
+</g>
+<text x="320" y="1027" text-anchor="middle" class="ip">DHCP pool: 10.0.10.100 – 10.0.10.150</text>
+<!-- server zone -->
+<rect x="620" y="780" width="760" height="275" rx="5" fill="#f1faf7" stroke="#3a9c84" stroke-width="2"/>
+<rect x="620" y="780" width="760" height="40" fill="#def3ec" stroke="#3a9c84"/>
+<text x="1000" y="806" text-anchor="middle" class="deviceName">VLAN 20 • APPLICATION &amp; NETWORK SERVICES</text>
+<!-- server rack icon helper groups -->
+<g transform="translate(665 850)">
+ <g transform="translate(31 0)">
+  <path d="M8 8L25 0L66 0L49 8Z" fill="#9bc9e2" stroke="#225f83" stroke-width="1.5"/>
+  <path d="M8 8H49V72H8Z" fill="#17658f" stroke="#174f73" stroke-width="2"/>
+  <path d="M49 8L66 0V64L49 72Z" fill="#0e527b" stroke="#174f73" stroke-width="2"/>
+  <path d="M15 19H43M15 29H43M15 39H43M15 49H43" stroke="#8ed1ef" stroke-width="2"/>
+  <circle cx="40" cy="59" r="2.5" fill="#9bf0c1"/>
+  <path d="M53 16L62 12M53 27L62 23M53 38L62 34" stroke="#72b7d9" stroke-width="1.5"/>
+ </g>
+ <text x="62" y="100" text-anchor="middle" class="deviceName">vm-web</text><text x="62" y="119" text-anchor="middle" class="ip">10.0.20.10/24</text><text x="62" y="138" text-anchor="middle" class="small">Mgmt .21</text>
+</g>
+<g transform="translate(845 850)">
+ <g transform="translate(31 0)">
+  <path d="M8 8L25 0L66 0L49 8Z" fill="#9bc9e2" stroke="#225f83" stroke-width="1.5"/>
+  <path d="M8 8H49V72H8Z" fill="#17658f" stroke="#174f73" stroke-width="2"/>
+  <path d="M49 8L66 0V64L49 72Z" fill="#0e527b" stroke="#174f73" stroke-width="2"/>
+  <path d="M15 19H43M15 29H43M15 39H43M15 49H43" stroke="#8ed1ef" stroke-width="2"/>
+  <circle cx="40" cy="59" r="2.5" fill="#9bf0c1"/>
+  <path d="M53 16L62 12M53 27L62 23M53 38L62 34" stroke="#72b7d9" stroke-width="1.5"/>
+ </g>
+ <text x="62" y="100" text-anchor="middle" class="deviceName">vm-dns</text><text x="62" y="119" text-anchor="middle" class="ip">10.0.20.11/24</text><text x="62" y="138" text-anchor="middle" class="small">Mgmt .22</text>
+</g>
+<g transform="translate(1025 850)">
+ <g transform="translate(31 0)">
+  <path d="M8 8L25 0L66 0L49 8Z" fill="#9bc9e2" stroke="#225f83" stroke-width="1.5"/>
+  <path d="M8 8H49V72H8Z" fill="#17658f" stroke="#174f73" stroke-width="2"/>
+  <path d="M49 8L66 0V64L49 72Z" fill="#0e527b" stroke="#174f73" stroke-width="2"/>
+  <path d="M15 19H43M15 29H43M15 39H43M15 49H43" stroke="#8ed1ef" stroke-width="2"/>
+  <circle cx="40" cy="59" r="2.5" fill="#9bf0c1"/>
+  <path d="M53 16L62 12M53 27L62 23M53 38L62 34" stroke="#72b7d9" stroke-width="1.5"/>
+ </g>
+ <text x="62" y="100" text-anchor="middle" class="deviceName">vm-dhcp</text><text x="62" y="119" text-anchor="middle" class="ip">10.0.20.12/24</text><text x="62" y="138" text-anchor="middle" class="small">Mgmt .23</text>
+</g>
+<g transform="translate(1205 850)">
+ <g transform="translate(31 0)">
+  <path d="M8 8L25 0L66 0L49 8Z" fill="#9bc9e2" stroke="#225f83" stroke-width="1.5"/>
+  <path d="M8 8H49V72H8Z" fill="#17658f" stroke="#174f73" stroke-width="2"/>
+  <path d="M49 8L66 0V64L49 72Z" fill="#0e527b" stroke="#174f73" stroke-width="2"/>
+  <path d="M15 19H43M15 29H43M15 39H43M15 49H43" stroke="#8ed1ef" stroke-width="2"/>
+  <circle cx="40" cy="59" r="2.5" fill="#9bf0c1"/>
+  <path d="M53 16L62 12M53 27L62 23M53 38L62 34" stroke="#72b7d9" stroke-width="1.5"/>
+ </g>
+ <text x="62" y="100" text-anchor="middle" class="deviceName">vm-syslog</text><text x="62" y="119" text-anchor="middle" class="ip">10.0.20.13/24</text><text x="62" y="138" text-anchor="middle" class="small">Mgmt .24</text>
+</g>
+<text x="1000" y="1027" text-anchor="middle" class="ip">DNS: 10.0.20.11 • DHCP relay/data: 10.0.20.12 • Syslog target: 10.0.30.24:514</text>
+<!-- management zone -->
+<rect x="1425" y="780" width="310" height="275" rx="5" fill="#f6f3fc" stroke="#9278c9" stroke-width="2"/>
+<rect x="1425" y="780" width="310" height="40" fill="#ebe4f8" stroke="#9278c9"/>
+<text x="1580" y="806" text-anchor="middle" class="deviceName">VLAN 30 • MANAGEMENT</text>
+<g transform="translate(1520 850)">
+ <rect width="120" height="75" rx="6" fill="#fff" stroke="#8e79bd" stroke-width="2"/><rect x="10" y="10" width="100" height="49" fill="#725c9f"/><path d="M60 75v10m-22 0h44" stroke="#8e79bd" stroke-width="4"/>
+ <text x="60" y="111" text-anchor="middle" class="deviceName">vm-mgmt</text><text x="60" y="132" text-anchor="middle" class="ip">10.0.30.100/24</text><text x="60" y="151" text-anchor="middle" class="small">Ansible control</text>
+</g>
+<!-- connectors from access switch down to endpoint zones -->
+<path d="M780 655V695H320V775" class="link"/><path d="M895 655V775" class="link"/><path d="M1010 655V695H1580V775" class="link"/>
+<rect x="255" y="690" width="130" height="24" rx="11" class="tag"/><text x="320" y="706" text-anchor="middle" class="tagText">VLAN 10 access</text>
+<rect x="835" y="690" width="130" height="24" rx="11" class="tag"/><text x="900" y="706" text-anchor="middle" class="tagText">VLAN 20 access</text>
+<rect x="1515" y="690" width="130" height="24" rx="11" class="tag"/><text x="1580" y="706" text-anchor="middle" class="tagText">VLAN 30 access</text>
+
+<!-- addressing review -->
+<rect x="65" y="1120" width="1670" height="45" rx="5" class="warn"/>
+<text x="85" y="1139" style="font:700 13px Arial;fill:#8c4f12">ADDRESSING REVIEW — DO NOT CONFIGURE UNTIL RESOLVED</text>
+<text x="85" y="1156" style="font:12px Arial;fill:#704d2c">Inventory lists ISP inside 10.0.30.254 and Router mgmt 10.0.30.1; sample zebra.conf assigns router eth1 10.0.30.254 and vlan30 10.0.30.1 (duplicate/conflicting address).</text>
+</svg>
