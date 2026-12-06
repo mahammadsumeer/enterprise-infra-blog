@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/osi-tcpip-enterprise-eveng-style-v3.svg"
 title: "Foundations of Enterprise Networking: OSI Model, TCP/IP & Wireshark Packet Analysis Lab"
 date: "2026-11-11"
 draft: false
@@ -52,20 +54,7 @@ The lab mimics a **small‑to‑medium enterprise (SME) edge‑to‑core** netwo
 
 All devices run on separate VMs, interconnected via **Open vSwitch bridges** that act as Layer‑2 switches. A dedicated **router VM** runs FRR to provide inter‑VLAN routing and static default routing to the ISP.
 
-```mermaid
-graph TD
-    ISP["ISP Router (IOS-XE)"] --> R["Enterprise Router (FRR)"]
-    R --> OVS_CORE["Core OVS Bridge"]
-    OVS_CORE --> OVS_ACCESS["Access OVS Bridge"]
-    OVS_ACCESS --> C1["Client VM (Ubuntu)"]
-    OVS_ACCESS --> C2["Client VM (Ubuntu)"]
-    OVS_ACCESS --> S1["Web Server (Ubuntu)"]
-    OVS_ACCESS --> S2["DNS Server (Ubuntu)"]
-    OVS_ACCESS --> M1["Mgmt VM (Ubuntu)"]
-    R --> DHCP["DHCP Server (isc-dhcp-server)"]
-    R --> SYSLOG["Syslog Server (rsyslog)"]
-    ISP --> INTERNET["Internet (Simulated)"]
-```
+![Enterprise Architecture Topology](/images/osi-tcpip-enterprise-eveng-style-v3.svg)
 
 *All node labels are double‑quoted as required by the Mermaid rule.*
 
