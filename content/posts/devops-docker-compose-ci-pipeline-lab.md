@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/devops-docker-compose-ci-pipeline-lab.svg"
 title: "DevOps Lab: Building Multi-Container Application with Docker Compose and CI Pipeline using GitHub Actions"
 date: "2026-12-06"
 draft: false
@@ -40,28 +42,7 @@ By the end of the lab you will have a reproducible, version‑controlled, and CI
 
 The following diagram illustrates the logical flow of the lab environment. It shows the **developer workstation**, **GitHub repository**, **GitHub Actions runner**, **Docker host**, and the **container network** that isolates the three services.
 
-```mermaid
-graph LR
-    dev["Developer Workstation (VS Code)"] --> repo["GitHub Repo (gitops)"]
-    repo --> gha["GitHub Actions Runner"]
-    gha --> ghcr["GitHub Container Registry (GHCR)"]
-    ghcr --> host["Docker Host (Ubuntu 22.04)"]
-    host --> net["Docker Bridge Network (app_net)"]
-    net --> fe["Frontend (React)"]
-    net --> be["Backend API (Flask)"]
-    net --> db["PostgreSQL (15)"]
-    fe --> be["API Calls (HTTP)"]
-    be --> db["SQL Queries (TCP)"]
-    style dev fill:#f9f,stroke:#333,stroke-width:2px
-    style repo fill:#bbf,stroke:#333,stroke-width:2px
-    style gha fill:#bfb,stroke:#333,stroke-width:2px
-    style ghcr fill:#ff9,stroke:#333,stroke-width:2px
-    style host fill:#9ff,stroke:#333,stroke-width:2px
-    style net fill:#eee,stroke:#333,stroke-dasharray: 5 5
-    style fe fill:#cfc,stroke:#333,stroke-width:2px
-    style be fill:#c9f,stroke:#333,stroke-width:2px
-    style db fill:#fcc,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/devops-docker-compose-ci-pipeline-lab.svg)
 
 *Key points*:
 
