@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/azure-vm-deployment-azure-cli-lab.svg"
 title: "Azure Lab: Deploying Windows and Linux VMs via Azure CLI with Managed Disks"
 date: "2026-12-04"
 draft: false
@@ -39,29 +41,7 @@ By the end of the lab you will be able to:
 
 The following diagram models a **single‑region, hub‑spoke** style network that is typical for small‑to‑medium enterprises (SMEs). The lab implements only the **spoke** (the VNet that hosts the VMs) but includes a **hub** firewall (Azure Firewall) to illustrate future expansion.
 
-```mermaid
-graph TD
-    A["Hub Resource Group (RG-Hub)"] --> B["Virtual Network (VNet-Hub)"]
-    B --> C["Azure Firewall (FW)"]
-    D["Spoke Resource Group (RG-Spoke)"] --> E["Virtual Network (VNet-Spoke)"]
-    E --> F["Subnet (Subnet-VMs)"]
-    F --> G["VM (Windows Server 2022)"]
-    F --> H["VM (Ubuntu 22.04 LTS)"]
-    G --> I["NSG (NSG-Win)"]
-    H --> J["NSG (NSG-Linux)"]
-    I --> K["Managed OS Disk (Win-OS)"]
-    I --> L["Managed Data Disk (Win-Data)"]
-    J --> M["Managed OS Disk (Linux-OS)"]
-    J --> N["Managed Data Disk (Linux-Data)"]
-    C --> O["Public IP (FW-PIP)"]
-    G --> P["Public IP (Win-PIP)"]
-    H --> Q["Public IP (Linux-PIP)"]
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style D fill:#bbf,stroke:#333,stroke-width:2px
-    style C fill:#ff9,stroke:#333,stroke-width:2px
-    style G fill:#cfc,stroke:#333,stroke-width:2px
-    style H fill:#cfc,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/azure-vm-deployment-azure-cli-lab.svg)
 
 > **Key Points**  
 * **Managed Disks** are used for both OS and data volumes – they provide high availability and automatic backup integration.  
