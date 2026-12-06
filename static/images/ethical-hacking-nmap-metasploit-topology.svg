@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1280" viewBox="0 0 1900 1280">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#edf2f7"/></linearGradient>
+ <linearGradient id="ovs" x2="0" y2="1"><stop stop-color="#294f70"/><stop offset="1" stop-color="#17344f"/></linearGradient>
+ <linearGradient id="router" x2="0" y2="1"><stop stop-color="#f7c66a"/><stop offset="1" stop-color="#d98a26"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#34495e" flood-opacity=".18"/></filter>
+ <style>
+ .title{font:700 31px Arial,sans-serif;fill:#142c43}.subtitle{font:14px Arial,sans-serif;fill:#5b7186}
+ .zoneTitle{font:700 20px Arial,sans-serif;fill:#1c3449}.device{fill:#fff;stroke:#a6b6c4;stroke-width:1.5;filter:url(#shadow)}
+ .name{font:700 16px Arial,sans-serif;fill:#172f43}.role{font:12px Arial,sans-serif;fill:#60768a}
+ .ip{font:12px 'Courier New',monospace;fill:#18354d}.tiny{font:11px Arial,sans-serif;fill:#5c7185}
+ .line{stroke:#647e94;stroke-width:3;fill:none}.ovsline{stroke:#294f70;stroke-width:5;fill:none}
+ .dmzline{stroke:#db8a2c;stroke-width:3;fill:none}.intline{stroke:#159c91;stroke-width:3;fill:none}.mgmtline{stroke:#8965bb;stroke-width:3;fill:none}
+ .port{fill:#eaf3f8;stroke:#6794ad;stroke-width:1}.portText{font:700 10px Arial,sans-serif;fill:#24516f}
+ .chip{stroke-width:1.5}.chipText{font:700 12px Arial,sans-serif}
+ .serverBody{fill:#e6f0f7;stroke:#286a91;stroke-width:2}.serverFace{fill:#246b94}
+ .routerBody{fill:url(#router);stroke:#a96b1e;stroke-width:2}
+ .switchBody{fill:url(#ovs);stroke:#122f49;stroke-width:2}
+ .workstation{fill:#e9f4fa;stroke:#2c789f;stroke-width:2}
+ </style>
+</defs>
+<rect width="1900" height="1280" fill="url(#bg)"/>
+<text x="950" y="45" text-anchor="middle" class="title">ETHICAL HACKING • ACTIVE RECONNAISSANCE &amp; BLUE-TEAM DEFENSE LAB</text>
+<text x="950" y="72" text-anchor="middle" class="subtitle">EVE-NG inspired enterprise topology • Nmap • Metasploit / vulnerability validation • OpenVAS • ELK SIEM • iptables segmentation</text>
+
+<!-- Attacker zone -->
+<rect x="45" y="105" width="1810" height="165" rx="10" fill="#fff3f1" stroke="#c94f4f" stroke-width="2"/>
+<text x="75" y="138" class="zoneTitle" fill="#a83232">01 • ATTACKER WORKSTATION / EXTERNAL TEST NETWORK</text>
+<g transform="translate(150 160)">
+ <rect width="300" height="85" rx="9" class="device" stroke="#c94f4f"/>
+ <g transform="translate(20 16)">
+  <rect x="0" y="0" width="75" height="48" rx="4" fill="#b84a4a" stroke="#7e2d2d" stroke-width="2"/>
+  <path d="M8 8h59v31H8z" fill="#fbe4e1"/><path d="M37 48v10m-19 0h38" stroke="#8b4545" stroke-width="4"/>
+  <path d="M14 18l8 7-8 7m14 0h20" fill="none" stroke="#a83232" stroke-width="2"/>
+ </g>
+ <text x="118" y="29" class="name">KALI LINUX</text><text x="118" y="49" class="role">Attacker workstation • Nmap</text>
+ <text x="118" y="70" class="ip">eth0  10.10.10.10/24</text>
+</g>
+<g transform="translate(540 166)">
+ <rect width="230" height="72" rx="8" fill="#fff" stroke="#d88b8b"/>
+ <text x="18" y="27" class="name">Reconnaissance</text><text x="18" y="48" class="role">SYN • UDP • Version • NSE</text>
+</g>
+<g transform="translate(825 166)">
+ <rect width="260" height="72" rx="8" fill="#fff" stroke="#d88b8b"/>
+ <text x="18" y="27" class="name">Vulnerability analysis</text><text x="18" y="48" class="role">Vulners • OpenVAS findings</text>
+</g>
+<g transform="translate(1140 166)">
+ <rect width="270" height="72" rx="8" fill="#fff" stroke="#d88b8b"/>
+ <text x="18" y="27" class="name">Blue-team remediation</text><text x="18" y="48" class="role">Patch • Harden • Re-scan</text>
+</g>
+<path d="M450 202H535" stroke="#c94f4f" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+
+<!-- OVS fabric -->
+<rect x="45" y="310" width="1810" height="180" rx="10" fill="#edf3f8" stroke="#294f70" stroke-width="2"/>
+<text x="75" y="344" class="zoneTitle">02 • CENTRAL OPEN vSWITCH FABRIC</text>
+<g transform="translate(680 370)">
+ <rect width="540" height="95" rx="10" class="switchBody" filter="url(#shadow)"/>
+ <g transform="translate(22 18)">
+  <rect width="92" height="58" rx="6" fill="#37779b" stroke="#a9d3e8" stroke-width="1.5"/>
+  <g stroke="#e8f6ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M46 9v40M26 29h40M39 16l7-7 7 7M39 42l7 7 7-7M19 22l-7 7 7 7M73 22l7 7-7 7"/>
+  </g>
+ </g>
+ <text x="145" y="32" style="font:700 20px Arial;fill:#fff">OVS BRIDGE • br0</text>
+ <text x="145" y="55" style="font:13px Arial;fill:#d7e8f4">Layer-2 virtual switching fabric</text>
+ <text x="145" y="77" style="font:12px 'Courier New';fill:#fff">Router attachment ports • port 1 / 2 / 3</text>
+</g>
+<path d="M300 245V290H950V365" stroke="#c94f4f" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<rect x="405" y="276" width="250" height="24" rx="12" fill="#fff" stroke="#c94f4f"/>
+<text x="530" y="293" text-anchor="middle" class="tiny">Attacker path into lab / host networking</text>
+<path d="M950 465V520" class="ovsline"/>
+
+<!-- Three zone columns -->
+<rect x="45" y="525" width="570" height="610" rx="10" fill="#fff8ed" stroke="#db8a2c" stroke-width="2"/>
+<rect x="665" y="525" width="570" height="610" rx="10" fill="#edfaf7" stroke="#159c91" stroke-width="2"/>
+<rect x="1285" y="525" width="570" height="610" rx="10" fill="#f5f0fb" stroke="#8965bb" stroke-width="2"/>
+<text x="75" y="562" class="zoneTitle" fill="#a76518">03 • DMZ ZONE</text>
+<text x="695" y="562" class="zoneTitle" fill="#087d74">04 • INTERNAL ZONE</text>
+<text x="1315" y="562" class="zoneTitle" fill="#69469a">05 • MANAGEMENT ZONE</text>
+
+<!-- Router icons helper manually -->
+<g transform="translate(225 590)">
+ <rect width="210" height="100" rx="9" class="device"/>
+ <circle cx="47" cy="43" r="29" class="routerBody"/>
+ <path d="M47 18v50M22 43h50M30 26l34 34M64 26L30 60" stroke="#fff" stroke-width="2.5" fill="none"/>
+ <path d="M47 18l-5 8h10zM72 43l-8-5v10zM47 68l-5-8h10zM22 43l8-5v10z" fill="#fff"/>
+ <text x="91" y="32" class="name">dmz-router</text><text x="91" y="51" class="role">Linux iptables</text><text x="91" y="74" class="ip">10.0.0.1/24</text>
+</g>
+<g transform="translate(845 590)">
+ <rect width="210" height="100" rx="9" class="device"/>
+ <circle cx="47" cy="43" r="29" class="routerBody"/>
+ <path d="M47 18v50M22 43h50M30 26l34 34M64 26L30 60" stroke="#fff" stroke-width="2.5" fill="none"/>
+ <path d="M47 18l-5 8h10zM72 43l-8-5v10zM47 68l-5-8h10zM22 43l8-5v10z" fill="#fff"/>
+ <text x="91" y="32" class="name">int-router</text><text x="91" y="51" class="role">Linux iptables</text><text x="91" y="74" class="ip">10.1.0.1/24</text>
+</g>
+<g transform="translate(1465 590)">
+ <rect width="210" height="100" rx="9" class="device"/>
+ <circle cx="47" cy="43" r="29" class="routerBody"/>
+ <path d="M47 18v50M22 43h50M30 26l34 34M64 26L30 60" stroke="#fff" stroke-width="2.5" fill="none"/>
+ <path d="M47 18l-5 8h10zM72 43l-8-5v10zM47 68l-5-8h10zM22 43l8-5v10z" fill="#fff"/>
+ <text x="91" y="32" class="name">mgmt-router</text><text x="91" y="51" class="role">Linux iptables</text><text x="91" y="74" class="ip">10.2.0.1/24</text>
+</g>
+<!-- OVS to routers -->
+<path d="M820 465V500H330V585" class="dmzline"/>
+<path d="M950 465V585" class="intline"/>
+<path d="M1080 465V500H1570V585" class="mgmtline"/>
+<rect x="160" y="510" width="340" height="25" rx="12" fill="#fff" stroke="#db8a2c"/><text x="330" y="527" text-anchor="middle" class="tiny">br0 port 1 ↔ dmz-router eth0</text>
+<rect x="780" y="510" width="340" height="25" rx="12" fill="#fff" stroke="#159c91"/><text x="950" y="527" text-anchor="middle" class="tiny">br0 port 2 ↔ int-router eth0</text>
+<rect x="1400" y="510" width="340" height="25" rx="12" fill="#fff" stroke="#8965bb"/><text x="1570" y="527" text-anchor="middle" class="tiny">br0 port 3 ↔ mgmt-router eth0</text>
+
+<!-- Server appliance icon repeated -->
+<!-- DMZ web -->
+<g transform="translate(115 760)">
+ <rect width="190" height="150" rx="8" class="device"/>
+ <g transform="translate(57 14)">
+  <rect x="0" y="0" width="76" height="64" rx="5" class="serverBody"/>
+  <rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/>
+  <g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g>
+ </g>
+ <text x="95" y="99" text-anchor="middle" class="name">web-dmz</text><text x="95" y="119" text-anchor="middle" class="role">Apache / HTTP</text><text x="95" y="138" text-anchor="middle" class="ip">10.0.0.10/24</text>
+</g>
+<g transform="translate(340 760)">
+ <rect width="190" height="150" rx="8" class="device"/>
+ <g transform="translate(57 14)">
+  <rect x="0" y="0" width="76" height="64" rx="5" class="serverBody"/>
+  <rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/>
+  <g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g>
+ </g>
+ <text x="95" y="99" text-anchor="middle" class="name">wp-dmz</text><text x="95" y="119" text-anchor="middle" class="role">WordPress • Ubuntu</text><text x="95" y="138" text-anchor="middle" class="ip">10.0.0.11/24</text>
+</g>
+<path d="M330 690V730H210V755M330 730H435V755" class="dmzline"/>
+<text x="330" y="724" text-anchor="middle" class="tiny">DMZ subnet • 10.0.0.0/24</text>
+
+<!-- Internal servers -->
+<g transform="translate(700 760)">
+ <rect width="155" height="150" rx="8" class="device"/>
+ <g transform="translate(40 14)"><rect width="76" height="64" rx="5" class="serverBody"/><rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/><g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g></g>
+ <text x="77" y="99" text-anchor="middle" class="name">app-int</text><text x="77" y="119" text-anchor="middle" class="role">Tomcat</text><text x="77" y="138" text-anchor="middle" class="ip">10.1.0.10/24</text>
+</g>
+<g transform="translate(875 760)">
+ <rect width="155" height="150" rx="8" class="device"/>
+ <g transform="translate(40 14)"><rect width="76" height="64" rx="5" class="serverBody"/><rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/><g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g></g>
+ <text x="77" y="99" text-anchor="middle" class="name">db-int</text><text x="77" y="119" text-anchor="middle" class="role">PostgreSQL</text><text x="77" y="138" text-anchor="middle" class="ip">10.1.0.11/24</text>
+</g>
+<g transform="translate(1050 760)">
+ <rect width="155" height="150" rx="8" class="device"/>
+ <g transform="translate(40 14)"><rect width="76" height="64" rx="5" class="serverBody"/><rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/><g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g></g>
+ <text x="77" y="99" text-anchor="middle" class="name">soc-int</text><text x="77" y="119" text-anchor="middle" class="role">ELK • SIEM</text><text x="77" y="138" text-anchor="middle" class="ip">10.1.0.12/24</text>
+</g>
+<path d="M950 690V730H777V755M950 730H952V755M950 730H1127V755" class="intline"/>
+<text x="950" y="724" text-anchor="middle" class="tiny">Internal subnet • 10.1.0.0/24</text>
+
+<!-- Management nodes -->
+<g transform="translate(1350 760)">
+ <rect width="205" height="150" rx="8" class="device"/>
+ <g transform="translate(65 14)">
+  <rect x="0" y="0" width="76" height="64" rx="5" fill="#eee7f8" stroke="#8965bb" stroke-width="2"/>
+  <rect x="7" y="7" width="62" height="45" rx="2" fill="#74569c"/><path d="M38 52v8m-20 0h40" stroke="#8965bb" stroke-width="3"/>
+ </g>
+ <text x="102" y="99" text-anchor="middle" class="name">automation</text><text x="102" y="119" text-anchor="middle" class="role">Terraform / Ansible</text><text x="102" y="138" text-anchor="middle" class="ip">10.2.0.10/24</text>
+</g>
+<g transform="translate(1590 760)">
+ <rect width="205" height="150" rx="8" class="device"/>
+ <g transform="translate(65 14)">
+  <rect x="0" y="0" width="76" height="64" rx="5" class="serverBody"/>
+  <rect x="7" y="7" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="25" width="62" height="14" rx="2" class="serverFace"/><rect x="7" y="43" width="62" height="14" rx="2" class="serverFace"/>
+  <g fill="#c6f1e4"><circle cx="15" cy="14" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="15" cy="50" r="2"/></g>
+ </g>
+ <text x="102" y="99" text-anchor="middle" class="name">openvas</text><text x="102" y="119" text-anchor="middle" class="role">Vulnerability scanner</text><text x="102" y="138" text-anchor="middle" class="ip">10.2.0.11/24</text>
+</g>
+<path d="M1570 690V730H1452V755M1570 730H1692V755" class="mgmtline"/>
+<text x="1570" y="724" text-anchor="middle" class="tiny">Management subnet • 10.2.0.0/24</text>
+
+<!-- Security boundary / ACL note -->
+<rect x="65" y="955" width="520" height="125" rx="8" fill="#fff" stroke="#db8a2c"/>
+<text x="88" y="985" class="name">DMZ SECURITY POLICY</text>
+<text x="88" y="1012" class="role">Public-facing web services • Apache / WordPress</text>
+<text x="88" y="1036" class="role">Traffic filtered by Linux iptables rules</text>
+<text x="88" y="1060" class="ip">Gateway: 10.0.0.1</text>
+
+<rect x="690" y="955" width="520" height="125" rx="8" fill="#fff" stroke="#159c91"/>
+<text x="713" y="985" class="name">INTERNAL SECURITY POLICY</text>
+<text x="713" y="1012" class="role">Application, database and SOC / ELK services</text>
+<text x="713" y="1036" class="role">Inter-zone traffic filtered by iptables</text>
+<text x="713" y="1060" class="ip">Gateway: 10.1.0.1</text>
+
+<rect x="1310" y="955" width="520" height="125" rx="8" fill="#fff" stroke="#8965bb"/>
+<text x="1333" y="985" class="name">MANAGEMENT SECURITY POLICY</text>
+<text x="1333" y="1012" class="role">Automation and vulnerability assessment tools</text>
+<text x="1333" y="1036" class="role">Administrative access / scanning operations</text>
+<text x="1333" y="1060" class="ip">Gateway: 10.2.0.1</text>
+
+<!-- IP reference strip -->
+<rect x="45" y="1160" width="1810" height="82" rx="8" fill="#e8eef4" stroke="#9eb0bf"/>
+<text x="70" y="1187" class="name">ADDRESSING QUICK REFERENCE</text>
+<text x="70" y="1214" class="ip">Attacker: 10.10.10.10/24</text>
+<text x="390" y="1214" class="ip">DMZ: 10.0.0.0/24</text>
+<text x="690" y="1214" class="ip">Internal: 10.1.0.0/24</text>
+<text x="1010" y="1214" class="ip">Management: 10.2.0.0/24</text>
+<text x="1390" y="1214" class="tiny">IPv6 optional: fd00:0::/64 • fd00:1::/64 • fd00:2::/64</text>
+<text x="950" y="1265" text-anchor="middle" class="tiny">Diagram reflects the article's IP table and logical connections. OVS br0 is the shared L2 fabric; three iptables routers provide zone gateways.</text>
+</svg>
