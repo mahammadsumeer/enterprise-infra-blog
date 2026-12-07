@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/ethical-hacking-wifi-attack-wpa2-crack-lab.svg"
 title: "Ethical Hacking Lab: Wi-Fi Reconnaissance and WPA2 Handshake Capture & Cracking"
 date: "2026-12-02"
 draft: false
@@ -41,29 +43,7 @@ The purpose of this hands‑on lab is to guide a security‑oriented engineer th
 
 The following diagram illustrates a **minimal, production‑style wireless test‑bed** that mimics a typical corporate branch office. All components are isolated behind a dedicated **Lab VLAN (VLAN 100)** on a virtual switch. The topology is deliberately simple to keep the lab reproducible, yet it includes the essential security layers (RADIUS, firewall, IDS) that a real deployment would have.
 
-```mermaid
-graph TD
-    A["Attacker Workstation (Kali Linux)"] --> B["Wireless NIC (Monitor Mode)"]
-    B --> C["Access Point (Hostapd on Ubuntu)"]
-    C --> D["RADIUS Server (FreeRADIUS)"]
-    D --> E["Core Switch (Linux Bridge)"]
-    E --> F["Internal Server (Web, DNS)"]
-    E --> G["Management Server (Ansible, Syslog)"]
-    subgraph Lab VLAN 100
-        C
-        D
-        E
-        F
-        G
-    end
-    style A fill:#ffcccc,stroke:#c00,stroke-width:2px
-    style B fill:#ffebcc,stroke:#c90,stroke-width:2px
-    style C fill:#cce5ff,stroke:#0066cc,stroke-width:2px
-    style D fill:#e6ccff,stroke:#6600cc,stroke-width:2px
-    style E fill:#d9ffd9,stroke:#009900,stroke-width:2px
-    style F fill:#fff5cc,stroke:#cc9900,stroke-width:2px
-    style G fill:#f0f0f0,stroke:#666666,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/ethical-hacking-wifi-attack-wpa2-crack-lab.svg)
 
 ### 2.1 Component Breakdown
 | Symbol | Description | OS / Software | Purpose |
