@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/cybersecurity-siem-log-analysis-lab--4-.svg"
 title: "Cyber Security Lab: SIEM Log Collection, Correlation, and Alerting with Elastic Stack"
 date: "2026-12-01"
 draft: false
@@ -42,67 +44,7 @@ By the end of the lab, you will have a **fully functional, secure, and scalable 
 
 The following diagram illustrates the logical flow of log data from sources to the SIEM, the placement of security controls, and the separation of responsibilities.
 
-```mermaid
-graph LR
-    subgraph "Log Sources"
-        L1["Linux Server (Ubuntu)"]
-        L2["Windows Server (Win2022)"]
-        L3["Simulated Firewall (pfSense)"]
-        L4["Application Server (Node.js)"]
-    end
-
-    subgraph "Ingestion Layer"
-        I1["Filebeat (Linux)"]
-        I2["Winlogbeat (Windows)"]
-        I3["Packetbeat (App Server)"]
-        I4["Syslog (rsyslog)"]
-    end
-
-    subgraph "Processing Layer"
-        LS["Logstash (Ingest Node)"]
-    end
-
-    subgraph "Data Layer"
-        ES_M["Elasticsearch Master Node"]
-        ES_D["Elasticsearch Data Node"]
-        ES_I["Elasticsearch Ingest Node"]
-    end
-
-    subgraph "Visualization & Alerting"
-        K["Kibana (Web UI)"]
-        W["Watcher / Alerting"]
-    end
-
-    subgraph "Security Controls"
-        TLS["TLS Termination (NGINX)"]
-        RBAC["RBAC (Elastic)"]
-        AUD["Auditbeat (Host)"]
-    end
-
-    L1 --> I1
-    L2 --> I2
-    L3 --> I4
-    L4 --> I3
-
-    I1 --> LS
-    I2 --> LS
-    I3 --> LS
-    I4 --> LS
-
-    LS --> ES_I
-    ES_I --> ES_D
-    ES_D --> ES_M
-
-    ES_M --> K
-    ES_D --> K
-    ES_I --> K
-
-    K --> W
-    W --> TLS
-    TLS -->|HTTPS| K
-    RBAC -->|Roles/Users| K
-    AUD -->|Host Metrics| ES_D
-```
+![Enterprise Architecture Topology](/images/cybersecurity-siem-log-analysis-lab--4-.svg)
 
 *All node labels are double‑quoted as required by the Mermaid rule.*
 
