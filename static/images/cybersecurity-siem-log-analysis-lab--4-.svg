@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 720" width="1560" height="720" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-sec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+
+    <!-- 1. Ubuntu / Linux Server Icon -->
+    <g id="icon-linux">
+      <rect x="-14" y="-22" width="28" height="44" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+      <line x1="-10" y1="-14" x2="10" y2="-14" stroke="#475569" stroke-width="2"/>
+      <line x1="-10" y1="-7" x2="10" y2="-7" stroke="#475569" stroke-width="2"/>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#475569" stroke-width="2"/>
+      <circle cx="-11" cy="12" r="9" fill="#e95420" stroke="#ffffff" stroke-width="1.2"/>
+      <circle cx="-11" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    </g>
+
+    <!-- 2. Windows Server Icon -->
+    <g id="icon-windows">
+      <polygon points="-14,-18 2,-22 2,20 -14,16" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2"/>
+      <polygon points="2,-22 14,-16 14,16 2,20" fill="#1e3a8a"/>
+      <g transform="translate(8, 2)">
+        <polygon points="-7,-6 -1,-7 -1,-1 -7,-1" fill="#f97316"/>
+        <polygon points="1,-7 8,-8 8,-1 1,-1" fill="#22c55e"/>
+        <polygon points="-7,1 -1,1 -1,7 -7,6" fill="#38bdf8"/>
+        <polygon points="1,1 8,1 8,8 1,7" fill="#eab308"/>
+      </g>
+    </g>
+
+    <!-- 3. Node.js Application Server Icon -->
+    <g id="icon-node">
+      <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+      <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">JS</text>
+    </g>
+
+    <!-- 4. pfSense Firewall Icon -->
+    <g id="icon-firewall">
+      <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+      <line x1="-16" y1="-5" x2="16" y2="-5" stroke="#fecaca" stroke-width="1.5"/>
+      <line x1="-16" y1="6" x2="16" y2="6" stroke="#fecaca" stroke-width="1.5"/>
+      <line x1="-5" y1="-16" x2="-5" y2="-5" stroke="#fecaca" stroke-width="1.5"/>
+      <line x1="6" y1="-5" x2="6" y2="6" stroke="#fecaca" stroke-width="1.5"/>
+      <line x1="-5" y1="6" x2="-5" y2="16" stroke="#fecaca" stroke-width="1.5"/>
+    </g>
+
+    <!-- 5. Elastic Beats (Filebeat / Winlogbeat / Auditbeat) -->
+    <g id="icon-beat-teal">
+      <rect x="-15" y="-17" width="30" height="34" rx="4" fill="#0d9488" stroke="#115e59" stroke-width="1.4"/>
+      <path d="M -8 -7 H 8 M -8 0 H 8 M -8 7 H 3" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="icon-beat-blue">
+      <rect x="-15" y="-17" width="30" height="34" rx="4" fill="#0284c7" stroke="#075985" stroke-width="1.4"/>
+      <path d="M -8 -7 H 8 M -8 0 H 8 M -8 7 H 3" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="icon-beat-amber">
+      <rect x="-15" y="-17" width="30" height="34" rx="4" fill="#d97706" stroke="#92400e" stroke-width="1.4"/>
+      <path d="M -8 -7 H 8 M -8 0 H 8 M -8 7 H 3" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 6. Packetbeat Yellow Circle Server Icon -->
+    <g id="icon-packetbeat">
+      <circle cx="0" cy="0" r="19" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+      <rect x="-9" y="-11" width="18" height="22" rx="2" fill="#ffffff" stroke="#854d0e" stroke-width="1.2"/>
+      <line x1="-6" y1="-5" x2="6" y2="-5" stroke="#854d0e" stroke-width="1.5"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#854d0e" stroke-width="1.5"/>
+      <line x1="-6" y1="5" x2="6" y2="5" stroke="#854d0e" stroke-width="1.5"/>
+    </g>
+
+    <!-- 7. Syslog Cylinder with Sync Arrows Icon -->
+    <g id="icon-syslog">
+      <ellipse cx="0" cy="-12" rx="15" ry="6" fill="#475569" stroke="#1e293b" stroke-width="1.4"/>
+      <path d="M -15 -12 V 12 C -15 16 15 16 15 12 V -12" fill="#334155" stroke="#1e293b" stroke-width="1.4"/>
+      <path d="M -6 0 A 6 6 0 1 1 5 4" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="5,1 8,6 2,6" fill="#38bdf8"/>
+    </g>
+
+    <!-- 8. Logstash Isometric Blue Cube Icon -->
+    <g id="icon-logstash">
+      <polygon points="0,-21 19,-10 0,1 -19,-10" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.2"/>
+      <polygon points="-19,-10 0,1 0,22 -19,11" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.2"/>
+      <polygon points="19,-10 0,1 0,22 19,11" fill="#1e40af" stroke="#1d4ed8" stroke-width="1.2"/>
+    </g>
+
+    <!-- 9. Elasticsearch Cluster Icons -->
+    <g id="icon-es-ingest">
+      <rect x="-14" y="-16" width="8" height="32" rx="2" fill="#f97316"/>
+      <rect x="-3" y="-10" width="8" height="26" rx="2" fill="#ea580c"/>
+      <rect x="8" y="-4" width="8" height="20" rx="2" fill="#c2410c"/>
+    </g>
+    <g id="icon-es-master">
+      <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+      <polygon points="0,-11 10,-5 10,5 0,11 -10,5 -10,-5" fill="none" stroke="#ffffff" stroke-width="2"/>
+    </g>
+    <g id="icon-es-data">
+      <polygon points="0,-21 19,-7 12,17 -12,17 -19,-7" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+      <circle cx="0" cy="-2" r="8" fill="#ffffff"/>
+      <circle cx="-3" cy="-4" r="2" fill="#2563eb"/>
+      <circle cx="3" cy="-4" r="2" fill="#2563eb"/>
+      <circle cx="0" cy="2" r="2" fill="#2563eb"/>
+    </g>
+
+    <!-- 10. Kibana Monitor UI Icon -->
+    <g id="icon-kibana">
+      <rect x="-21" y="-17" width="42" height="28" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="-18" y="-14" width="36" height="22" fill="#ffffff"/>
+      <rect x="-18" y="-14" width="8" height="22" fill="#e2e8f0"/>
+      <rect x="-7" y="-10" width="22" height="5" rx="1" fill="#ec4899"/>
+      <rect x="-7" y="-2" width="10" height="7" rx="1" fill="#06b6d4"/>
+      <rect x="5" y="-2" width="10" height="7" rx="1" fill="#3b82f6"/>
+      <rect x="-5" y="11" width="10" height="5" fill="#475569"/>
+      <line x1="-11" y1="16" x2="11" y2="16" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 11. Watcher / Alerting Globe + Magnifier Icon -->
+    <g id="icon-watcher">
+      <circle cx="-2" cy="-2" r="15" fill="#0284c7" stroke="#0369a1" stroke-width="1.4"/>
+      <ellipse cx="-2" cy="-2" rx="7" ry="15" fill="none" stroke="#bae6fd" stroke-width="1.2"/>
+      <line x1="-17" y1="-2" x2="13" y2="-2" stroke="#bae6fd" stroke-width="1.2"/>
+      <circle cx="7" cy="6" r="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+      <polyline points="3,6 6,3 8,9 11,5" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <line x1="12" y1="11" x2="18" y2="17" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 12. RBAC Users Icon -->
+    <g id="icon-rbac">
+      <circle cx="0" cy="-9" r="7" fill="#2563eb"/>
+      <path d="M -13 14 C -13 3, 13 3, 13 14 Z" fill="#1d4ed8"/>
+      <circle cx="-13" cy="-4" r="5" fill="#64748b"/>
+      <circle cx="13" cy="-4" r="5" fill="#64748b"/>
+    </g>
+
+    <!-- 13. TLS Termination Lock/Shield Icon -->
+    <g id="icon-tls">
+      <path d="M 0 -18 L 15 -11 V 2 C 15 11 7 17 0 20 C -7 17 -15 11 -15 2 V -11 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.4"/>
+      <rect x="-5" y="-2" width="10" height="8" rx="1.5" fill="#ffffff"/>
+      <path d="M -3 -2 V -6 A 3 3 0 0 1 3 -6 V -2" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <!-- Outer Canvas Background -->
+  <rect width="1560" height="720" fill="#f8fafc" rx="12" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Swimlane 1: Log Sources -->
+  <rect x="24" y="165" width="215" height="530" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="131.5" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Log Sources</text>
+
+  <!-- Swimlane 2: Ingestion Layer -->
+  <rect x="269" y="165" width="215" height="530" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="376.5" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Ingestion Layer</text>
+
+  <!-- Swimlane 3: Processing Layer -->
+  <rect x="514" y="165" width="190" height="530" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="609" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Processing Layer</text>
+
+  <!-- Swimlane 4: Security Controls (Top Horizontal) -->
+  <rect x="734" y="20" width="802" height="165" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="1135" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">Security Controls</text>
+
+  <!-- Swimlane 5: Data Layer -->
+  <rect x="734" y="245" width="460" height="255" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="964" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Data Layer</text>
+
+  <!-- Swimlane 6: Visualization & Alerting -->
+  <rect x="1224" y="245" width="312" height="255" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1380" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Visualization &amp; Alerting</text>
+
+  <!-- Log Source Nodes -->
+  <g>
+    <rect x="38" y="212" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-linux" x="131.5" y="242"/>
+    <text x="131.5" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Linux Server</text>
+    <text x="131.5" y="295" text-anchor="middle" font-size="11.5" fill="#475569">(Ubuntu)</text>
+
+    <rect x="38" y="330" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-windows" x="131.5" y="360"/>
+    <text x="131.5" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Windows Server</text>
+    <text x="131.5" y="413" text-anchor="middle" font-size="11.5" fill="#475569">(Win2022)</text>
+
+    <rect x="38" y="448" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-node" x="131.5" y="478"/>
+    <text x="131.5" y="515" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Application Server</text>
+    <text x="131.5" y="531" text-anchor="middle" font-size="11.5" fill="#475569">(Node.js)</text>
+
+    <rect x="38" y="566" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-firewall" x="131.5" y="596"/>
+    <text x="131.5" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Simulated Firewall</text>
+    <text x="131.5" y="649" text-anchor="middle" font-size="11.5" fill="#475569">(pfSense)</text>
+  </g>
+
+  <!-- Ingestion Layer Nodes -->
+  <g>
+    <rect x="283" y="212" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-beat-teal" x="376.5" y="242"/>
+    <text x="376.5" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Filebeat</text>
+    <text x="376.5" y="295" text-anchor="middle" font-size="11.5" fill="#475569">(Linux)</text>
+
+    <rect x="283" y="330" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-beat-blue" x="376.5" y="360"/>
+    <text x="376.5" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Winlogbeat</text>
+    <text x="376.5" y="413" text-anchor="middle" font-size="11.5" fill="#475569">(Windows)</text>
+
+    <rect x="283" y="448" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-packetbeat" x="376.5" y="478"/>
+    <text x="376.5" y="515" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Packetbeat</text>
+    <text x="376.5" y="531" text-anchor="middle" font-size="11.5" fill="#475569">(App Server)</text>
+
+    <rect x="283" y="566" width="187" height="92" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <use href="#icon-syslog" x="376.5" y="596"/>
+    <text x="376.5" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Syslog</text>
+    <text x="376.5" y="649" text-anchor="middle" font-size="11.5" fill="#475569">(rsyslog)</text>
+  </g>
+
+  <!-- Processing Layer Node -->
+  <g>
+    <rect x="532" y="382" width="154" height="104" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="2"/>
+    <use href="#icon-logstash" x="609" y="416"/>
+    <text x="609" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Logstash</text>
+    <text x="609" y="473" text-anchor="middle" font-size="11.5" fill="#475569">(Ingest Node)</text>
+  </g>
+
+  <!-- Security Controls Nodes -->
+  <g>
+    <rect x="758" y="62" width="160" height="102" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <use href="#icon-beat-amber" x="838" y="95"/>
+    <text x="838" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Auditbeat</text>
+    <text x="838" y="149" text-anchor="middle" font-size="11.5" fill="#475569">(Host)</text>
+
+    <rect x="1055" y="62" width="160" height="102" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <use href="#icon-rbac" x="1135" y="95"/>
+    <text x="1135" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">RBAC</text>
+    <text x="1135" y="149" text-anchor="middle" font-size="11.5" fill="#475569">(Elastic)</text>
+
+    <rect x="1352" y="62" width="164" height="102" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <use href="#icon-tls" x="1434" y="95"/>
+    <text x="1434" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">TLS Termination</text>
+    <text x="1434" y="149" text-anchor="middle" font-size="11.5" fill="#475569">(NGINX)</text>
+  </g>
+
+  <!-- Data Layer Nodes -->
+  <g>
+    <rect x="750" y="382" width="134" height="104" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <use href="#icon-es-ingest" x="817" y="416"/>
+    <text x="817" y="454" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Elasticsearch</text>
+    <text x="817" y="471" text-anchor="middle" font-size="11.5" fill="#475569">Ingest Node</text>
+
+    <rect x="900" y="298" width="134" height="104" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <use href="#icon-es-data" x="967" y="332"/>
+    <text x="967" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Elasticsearch</text>
+    <text x="967" y="387" text-anchor="middle" font-size="11.5" fill="#475569">Data Node</text>
+
+    <rect x="1048" y="298" width="134" height="104" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <use href="#icon-es-master" x="1115" y="332"/>
+    <text x="1115" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Elasticsearch</text>
+    <text x="1115" y="387" text-anchor="middle" font-size="11.5" fill="#475569">Master Node</text>
+  </g>
+
+  <!-- Visualization & Alerting Nodes -->
+  <g>
+    <rect x="1240" y="298" width="130" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <use href="#icon-kibana" x="1305" y="332"/>
+    <text x="1305" y="370" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Kibana</text>
+    <text x="1305" y="387" text-anchor="middle" font-size="11.5" fill="#475569">(Web UI)</text>
+
+    <rect x="1392" y="298" width="130" height="104" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+    <use href="#icon-watcher" x="1457" y="332"/>
+    <text x="1457" y="370" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Watcher /</text>
+    <text x="1457" y="387" text-anchor="middle" font-size="11.5" fill="#475569">Alerting</text>
+  </g>
+
+  <!-- Arrows: Log Sources -> Ingestion Layer -->
+  <line x1="225" y1="258" x2="281" y2="258" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="225" y1="376" x2="281" y2="376" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="225" y1="494" x2="281" y2="494" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="225" y1="612" x2="281" y2="612" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Arrows: Ingestion Layer -> Logstash -->
+  <path d="M 470 258 C 505 258, 505 412, 530 412" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 470 376 C 498 376, 502 426, 530 426" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 470 494 C 498 494, 502 442, 530 442" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 470 612 C 505 612, 505 456, 530 456" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Arrow: Logstash -> Elasticsearch Ingest -->
+  <line x1="686" y1="434" x2="748" y2="434" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Arrows: Data Layer Internal & Kibana -->
+  <path d="M 855 382 L 898 352" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1034" y1="350" x2="1046" y2="350" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 884 448 C 1020 470, 1185 458, 1280 404" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 967 402 C 1060 432, 1175 425, 1255 404" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Arrows: Kibana <-> Watcher -->
+  <line x1="1370" y1="350" x2="1390" y2="350" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Security Control Flows -->
+  <path d="M 880 164 C 915 210, 945 250, 962 296" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-sec)"/>
+  <rect x="886" y="206" width="86" height="20" rx="4" fill="#e0f2fe"/>
+  <text x="929" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Host Metrics</text>
+
+  <path d="M 1185 164 C 1230 210, 1265 250, 1295 296" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-sec)"/>
+  <rect x="1198" y="206" width="80" height="20" rx="4" fill="#e0f2fe"/>
+  <text x="1238" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Roles/Users</text>
+
+  <path d="M 1320 296 C 1345 235, 1385 198, 1420 166" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arrow-sec)"/>
+  <path d="M 1455 166 C 1450 218, 1410 258, 1340 296" fill="none" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arrow-sec)"/>
+  <rect x="1378" y="206" width="66" height="20" rx="4" fill="#e0f2fe"/>
+  <text x="1411" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">HTTPS://</text>
+</svg>
