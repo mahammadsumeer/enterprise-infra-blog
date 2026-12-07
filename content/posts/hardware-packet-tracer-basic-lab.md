@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/hardware-packet-tracer-basic-lab.svg"
 title: "Hardware Lab: Building Basic Network Topology with Cisco Packet Tracer"
 date: "2026-11-28"
 draft: false
@@ -34,31 +36,7 @@ The purpose of this hands‑on lab is to guide a beginner‑to‑intermediate ne
 
 The following diagram illustrates the **three‑tier** design we will implement. The core router provides redundancy and a single point of exit to the Internet (simulated by a “WAN” router). The distribution layer aggregates the access switches, and the access layer hosts end‑devices (PCs, a server, and a VoIP phone).
 
-```mermaid
-graph TD
-    WAN["WAN Router (ISP)"]
-    CORE["Core Router (ISR4331)"]
-    DIST1["Distribution Switch 1 (Catalyst 3560)"]
-    DIST2["Distribution Switch 2 (Catalyst 3560)"]
-    ACCESS1["Access Switch 1 (Catalyst 2960)"]
-    ACCESS2["Access Switch 2 (Catalyst 2960)"]
-    PC1["PC 1 (Windows 10)"]
-    PC2["PC 2 (Windows 10)"]
-    PC3["PC 3 (Linux)"]
-    SERVER["File Server (Ubuntu Server)"]
-    VOIP["VoIP Phone (Cisco IP Phone)"]
-    
-    WAN -->|Gig0/0| CORE
-    CORE -->|Gig0/1| DIST1
-    CORE -->|Gig0/2| DIST2
-    DIST1 -->|Gig1/0| ACCESS1
-    DIST2 -->|Gig1/0| ACCESS2
-    ACCESS1 -->|FastEthernet0/1| PC1
-    ACCESS1 -->|FastEthernet0/2| PC2
-    ACCESS2 -->|FastEthernet0/1| PC3
-    ACCESS2 -->|FastEthernet0/2| SERVER
-    ACCESS2 -->|FastEthernet0/3| VOIP
-```
+![Enterprise Architecture Topology](/images/hardware-packet-tracer-basic-lab.svg)
 
 ### 2.1 Design Rationale
 | Layer | Device | Reason for Selection |
