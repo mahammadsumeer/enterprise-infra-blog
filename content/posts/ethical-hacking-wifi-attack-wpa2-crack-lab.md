@@ -566,3 +566,6 @@ This lab has walked you through the **entire attack chain**—from discovery to 
 Happy hunting, and stay secure!
 
 ![Enterprise Architecture Topology](/images/ethical-hacking-wifi-attack-wpa2-crack-lab.svg)
+
+
+![Enterprise Architecture Topology](/images/ethical-hacking-wifi-attack-wpa2-crack-lab.svg)
