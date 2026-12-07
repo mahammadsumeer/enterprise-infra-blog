@@ -237,6 +237,6 @@
     "level": "Expert",
     "slug": "devsecops-automated-incident-response-aws-lambda-lab",
     "title": "DevSecOps Lab: Automated Incident Response with AWS Lambda, CloudWatch Events, and Secrets Manager",
-    "done": false
+    "done": true
   }
 ]
