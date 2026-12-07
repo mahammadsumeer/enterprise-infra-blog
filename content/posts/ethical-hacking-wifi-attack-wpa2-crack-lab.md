@@ -564,3 +564,5 @@ By systematically applying the above hardening steps, the lab evolves from a **v
 This lab has walked you through the **entire attack chain**—from discovery to exploitation—using only free, open‑source tooling, while simultaneously demonstrating how each step can be **mitigated** in a real‑world deployment. Remember that ethical hacking is a **responsibility**: always obtain explicit permission, isolate your test environment, and apply the hardening techniques you have learned to protect the assets you are entrusted to secure.
 
 Happy hunting, and stay secure!
+
+![Enterprise Architecture Topology](/images/ethical-hacking-wifi-attack-wpa2-crack-lab.svg)
