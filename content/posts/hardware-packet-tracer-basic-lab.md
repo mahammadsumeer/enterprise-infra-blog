@@ -1,6 +1,6 @@
 ---
 cover:
-  image: "/images/hardware-packet-tracer-basic-lab--1-.svg"
+  image: "/images/hardware-packet-tracer-basic-lab-embed-1.svg"
 title: "Hardware Lab: Building Basic Network Topology with Cisco Packet Tracer"
 date: "2026-11-28"
 draft: false
@@ -557,3 +557,6 @@ You have now built a **complete, production‑grade network topology** in Cisco 
 Feel free to extend the lab by integrating **real DHCP**, **OSPF**, or **SD‑WAN** overlays. The underlying methodology—**design → implement → verify → harden → document**—remains the same, and mastering it now will pay dividends when you transition to physical hardware or cloud‑native networking environments. Happy networking!
 
 ![Enterprise Architecture Topology](/images/hardware-packet-tracer-basic-lab--1-.svg)
+
+
+![Enterprise Architecture Topology](/images/hardware-packet-tracer-basic-lab-embed-1.svg)
