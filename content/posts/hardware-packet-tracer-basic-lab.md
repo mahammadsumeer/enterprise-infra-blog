@@ -1,6 +1,6 @@
 ---
 cover:
-  image: "/images/hardware-packet-tracer-basic-lab-embed-1.svg"
+  image: "/images/hardware-packet-tracer-basic-lab.svg"
 title: "Hardware Lab: Building Basic Network Topology with Cisco Packet Tracer"
 date: "2026-11-28"
 draft: false
@@ -560,3 +560,6 @@ Feel free to extend the lab by integrating **real DHCP**, **OSPF**, or **SD‑WA
 
 
 ![Enterprise Architecture Topology](/images/hardware-packet-tracer-basic-lab-embed-1.svg)
+
+
+![Enterprise Architecture Topology](/images/hardware-packet-tracer-basic-lab.svg)
