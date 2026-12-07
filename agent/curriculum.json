@@ -238,5 +238,85 @@
     "slug": "devsecops-automated-incident-response-aws-lambda-lab",
     "title": "DevSecOps Lab: Automated Incident Response with AWS Lambda, CloudWatch Events, and Secrets Manager",
     "done": true
+  },
+  {
+    "id": 31,
+    "domain": "Hardware & Networking",
+    "level": "Beginner",
+    "slug": "hardware-fiber-optic-cable-testing-lab",
+    "title": "Hardware Lab: Fiber Optic Cable Testing, OTDR Use, and Link Verification",
+    "done": false
+  },
+  {
+    "id": 32,
+    "domain": "CCNA",
+    "level": "Intermediate",
+    "slug": "ccna-eigrp-vpn-lab",
+    "title": "CCNA Lab: Implementing EIGRP over IPsec VPN between Branch Sites",
+    "done": false
+  },
+  {
+    "id": 33,
+    "domain": "Cyber Security",
+    "level": "Intermediate",
+    "slug": "cybersecurity-incident-response-playbook-lab",
+    "title": "Cyber Security Lab: Building an Incident Response Playbook with TheHive and Cortex",
+    "done": false
+  },
+  {
+    "id": 34,
+    "domain": "Ethical Hacking",
+    "level": "Beginner",
+    "slug": "ethical-hacking-phishing-simulation-lab",
+    "title": "Ethical Hacking Lab: Crafting Phishing Emails and Simulating User Clicks with GoPhish",
+    "done": false
+  },
+  {
+    "id": 35,
+    "domain": "AWS Solutions Architect",
+    "level": "Beginner",
+    "slug": "aws-lambda-serverless-api-gateway-lab",
+    "title": "AWS Lab: Deploying a Serverless REST API using Lambda, API Gateway, and DynamoDB",
+    "done": false
+  },
+  {
+    "id": 36,
+    "domain": "Azure Administrator",
+    "level": "Intermediate",
+    "slug": "azure-logic-apps-automation-lab",
+    "title": "Azure Lab: Automating Workflows with Logic Apps and Azure Functions",
+    "done": false
+  },
+  {
+    "id": 37,
+    "domain": "GCP",
+    "level": "Beginner",
+    "slug": "gcp-bigquery-data-warehouse-lab",
+    "title": "GCP Lab: Creating a Data Warehouse with BigQuery and Loading Data via Cloud Storage",
+    "done": false
+  },
+  {
+    "id": 38,
+    "domain": "DevOps",
+    "level": "Expert",
+    "slug": "devops-helm-operator-advanced-deployment-lab",
+    "title": "DevOps Lab: Advanced Application Deployment using Helm Operator and Flux CD",
+    "done": false
+  },
+  {
+    "id": 39,
+    "domain": "DevSecOps",
+    "level": "Intermediate",
+    "slug": "devsecops-aws-codepipeline-security-scanning-lab",
+    "title": "DevSecOps Lab: Integrating Security Scanning into AWS CodePipeline with CodeBuild",
+    "done": false
+  },
+  {
+    "id": 40,
+    "domain": "DevSecOps",
+    "level": "Expert",
+    "slug": "devsecops-azure-sentinel-automation-playbooks-lab",
+    "title": "DevSecOps Lab: Automating Threat Response with Azure Sentinel Playbooks and Logic Apps",
+    "done": false
   }
 ]
