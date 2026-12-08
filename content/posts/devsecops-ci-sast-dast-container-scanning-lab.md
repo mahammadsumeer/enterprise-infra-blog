@@ -1,6 +1,6 @@
 ---
 cover:
-  image: "/images/devsecops-ci-sast-dast-container-scanning-lab-2.svg"
+  image: "/images/devsecops-ci-sast-dast-container-scanning-lab-3.svg"
 title: "DevSecOps Lab: Integrating SAST, DAST, and Container Scanning into CI Pipelines"
 date: "2026-11-27"
 draft: false
@@ -818,3 +818,5 @@ helm rollback demo-app 3   # Roll back to revision 3
 
 ### 6.9 Compliance Automation
 * Export scan results to **
+
+![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-3.svg)
