@@ -823,3 +823,6 @@ helm rollback demo-app 3   # Roll back to revision 3
 
 
 ![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-4.svg)
+
+
+![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-4.svg)
