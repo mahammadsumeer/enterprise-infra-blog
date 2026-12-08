@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/devsecops-ci-sast-dast-container-scanning-lab-2.svg"
 title: "DevSecOps Lab: Integrating SAST, DAST, and Container Scanning into CI Pipelines"
 date: "2026-11-27"
 draft: false
@@ -61,45 +63,7 @@ By the end of the lab you will have a reproducible repository that can be cloned
 
 The following diagram visualises the logical flow from **developer commit → CI pipeline → secure container → production ingress**. All components reside inside a **private VPC** with a single NAT gateway for outbound internet access (required for pulling base images, Let's Encrypt, and GitHub API calls).
 
-```mermaid
-graph TD
-    subgraph "Developer Workstation"
-        DEV["Developer Laptop (VS Code)"]
-    end
-
-    subgraph "GitHub Cloud"
-        REPO["GitHub Repo (IaC + App)"]
-        ACTIONS["GitHub Actions (CI)"]
-    end
-
-    subgraph "Private VPC"
-        RUNNER["GitHub Runner (Ubuntu VM)"]
-        K3S["k3s Cluster (Ubuntu VM)"]
-        INGRESS["NGINX Ingress Controller"]
-        CERT["cert‑manager (ClusterIssuer)"]
-        APP["Demo App (Deployment)"]
-        DB["PostgreSQL (StatefulSet)"]
-    end
-
-    subgraph "External Services"
-        LETSENCRYPT["Let's Encrypt (Staging)"]
-        OWASPZAP["OWASP ZAP (DAST)"]
-    end
-
-    DEV -->|git push| REPO
-    REPO -->|webhook| ACTIONS
-    ACTIONS -->|run jobs on| RUNNER
-    RUNNER -->|docker build| K3S
-    RUNNER -->|semgrep scan| REPO
-    RUNNER -->|trivy scan| REPO
-    RUNNER -->|zap scan| OWASPZAP
-    RUNNER -->|helm upgrade| K3S
-    K3S -->|expose via| INGRESS
-    INGRESS -->|TLS cert from| CERT
-    CERT -->|ACME request| LETSENCRYPT
-    OWASPZAP -->|target URL| INGRESS
-    APP -->|connects to| DB
-```
+![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-2.svg)
 
 *All node labels are double‑quoted as required by the **CRITICAL MERMAID RULE**.*
 
