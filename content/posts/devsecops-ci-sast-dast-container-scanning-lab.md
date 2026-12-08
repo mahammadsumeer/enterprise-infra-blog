@@ -1,6 +1,6 @@
 ---
 cover:
-  image: "/images/devsecops-ci-sast-dast-container-scanning-lab-4.svg"
+  image: "/images/devsecops-ci-sast-dast-container-scanning-lab-5.svg"
 title: "DevSecOps Lab: Integrating SAST, DAST, and Container Scanning into CI Pipelines"
 date: "2026-11-27"
 draft: false
@@ -63,7 +63,7 @@ By the end of the lab you will have a reproducible repository that can be cloned
 
 The following diagram visualises the logical flow from **developer commit → CI pipeline → secure container → production ingress**. All components reside inside a **private VPC** with a single NAT gateway for outbound internet access (required for pulling base images, Let's Encrypt, and GitHub API calls).
 
-![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-4.svg)
+![Enterprise Architecture Topology](/images/devsecops-ci-sast-dast-container-scanning-lab-5.svg)
 
 *All node labels are double‑quoted as required by the **CRITICAL MERMAID RULE**.*
 
