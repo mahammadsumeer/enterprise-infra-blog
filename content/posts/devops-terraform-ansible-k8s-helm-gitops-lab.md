@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/devops-terraform-ansible-k8s-helm-gitops-lab.svg"
 title: "DevOps Lab: Full Infrastructure as Code with Terraform, Ansible, Helm, and GitOps"
 date: "2026-11-26"
 draft: false
@@ -45,47 +47,7 @@ By the end of the lab, you will have a **repeatable, version‑controlled pipeli
 
 The following diagram illustrates the logical architecture that will be built. It includes a **VPC**, **public and private subnets**, a **bastion host**, **EKS control plane**, **worker nodes**, **RDS PostgreSQL**, **ElastiCache Redis**, and an **Argo CD** instance for GitOps.
 
-```mermaid
-graph TD
-    A["Developer Laptop (Git, Terraform, Ansible)"] --> B["GitHub Repo (IaC & Helm)"]
-    B --> C["Terraform Cloud (Remote Backend)"]
-    C --> D["AWS Account"]
-    D --> E["VPC (10.0.0.0/16)"]
-    E --> F["Public Subnet (10.0.1.0/24)"]
-    E --> G["Private Subnet (10.0.2.0/24)"]
-    F --> H["Bastion Host (EC2)"]
-    G --> I["EKS Control Plane"]
-    G --> J["EKS Worker Nodes (ASG)"]
-    J --> K["K8s Namespace: prod"]
-    K --> L["Helm Release: web‑app"]
-    K --> M["Helm Release: redis‑cache"]
-    K --> N["Helm Release: postgres‑db"]
-    L --> O["Service: web‑app (LoadBalancer)"]
-    O --> P["Internet"]
-    M --> Q["Redis Cluster (ElastiCache)"]
-    N --> R["PostgreSQL (RDS)"]
-    K --> S["Argo CD (Deployment Controller)"]
-    S --> B["GitOps Sync (pull)"]
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#bbf,stroke:#333,stroke-width:2px
-    style C fill:#bbf,stroke:#333,stroke-width:2px
-    style D fill:#bbf,stroke:#333,stroke-width:2px
-    style E fill:#ddf,stroke:#333,stroke-width:2px
-    style F fill:#ddf,stroke:#333,stroke-width:2px
-    style G fill:#ddf,stroke:#333,stroke-width:2px
-    style H fill:#cfc,stroke:#333,stroke-width:2px
-    style I fill:#cfc,stroke:#333,stroke-width:2px
-    style J fill:#cfc,stroke:#333,stroke-width:2px
-    style K fill:#fcf,stroke:#333,stroke-width:2px
-    style L fill:#fcf,stroke:#333,stroke-width:2px
-    style M fill:#fcf,stroke:#333,stroke-width:2px
-    style N fill:#fcf,stroke:#333,stroke-width:2px
-    style O fill:#ff9,stroke:#333,stroke-width:2px
-    style P fill:#ff9,stroke:#333,stroke-width:2px
-    style Q fill:#ff9,stroke:#333,stroke-width:2px
-    style R fill:#ff9,stroke:#333,stroke-width:2px
-    style S fill:#ff9,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/devops-terraform-ansible-k8s-helm-gitops-lab.svg)
 
 ### 2.1 Key Design Decisions
 | Layer | Decision | Rationale |
