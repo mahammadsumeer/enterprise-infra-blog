@@ -47,14 +47,14 @@ All tools used are community‑maintained, run on commodity hardware (or virtual
 
 The lab mimics a **small‑to‑medium enterprise (SME) edge‑to‑core** network. It contains:
 
+![Enterprise Architecture Topology](/images/osi-tcpip-enterprise-eveng-style-v3.svg)
+
 * **Client VLAN (10.0.10.0/24)** – two Ubuntu workstations.
 * **Server VLAN (10.0.20.0/24)** – a Linux web server and a DNS server.
 * **Management VLAN (10.0.30.0/24)** – out‑of‑band management for switches and routers.
 * **Internet edge** – a simulated ISP router providing a public /30 block (203.0.113.0/30).
 
 All devices run on separate VMs, interconnected via **Open vSwitch bridges** that act as Layer‑2 switches. A dedicated **router VM** runs FRR to provide inter‑VLAN routing and static default routing to the ISP.
-
-![Enterprise Architecture Topology](/images/osi-tcpip-enterprise-eveng-style-v3.svg)
 
 *All node labels are double‑quoted as required by the Mermaid rule.*
 
