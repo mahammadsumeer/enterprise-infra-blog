@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/ccna-vlans-8021q-trunking-inter-vlan-routing-lab-3.svg"
 title: "CCNA Lab 01: Configuring 802.1Q VLANs, Trunking & Router-on-a-Stick on Cisco IOS"
 date: "2026-11-11"
 draft: false
@@ -42,19 +44,7 @@ All of the above are free for personal and educational use. If you prefer a clou
 
 The following diagram models a classic “router‑on‑a‑stick” scenario. The switch is a Catalyst‑2960‑style L2 device, the router is an ISR‑4321‑style ISR, and three VPCS act as end‑hosts.
 
-```mermaid
-graph TD
-    R["Router (ISR‑4321)"] -->|"Trunk (Gig0/0)"| S["Switch (Catalyst 2960)"]
-    H1["Host‑A (VPCS)"] -->|"Access (Fa0/1)"| S
-    H2["Host‑B (VPCS)"] -->|"Access (Fa0/2)"| S
-    H3["Host‑C (VPCS)"] -->|"Access (Fa0/3)"| S
-    classDef router fill:#ffebcc,stroke:#b8860b,stroke-width:2px;
-    classDef switch fill:#e0f7fa,stroke:#006064,stroke-width:2px;
-    classDef host fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;
-    class R router;
-    class S switch;
-    class H1,H2,H3 host;
-```
+![Enterprise Architecture Topology](/images/ccna-vlans-8021q-trunking-inter-vlan-routing-lab-3.svg)
 
 * **R** – Router with a single physical interface `Gig0/0` that will be split into three sub‑interfaces (`Gig0/0.10`, `.20`, `.30`).  
 * **S** – Layer‑2 switch that hosts three access ports (Fa0/1‑Fa0/3) and one trunk port (Gig0/1).  
