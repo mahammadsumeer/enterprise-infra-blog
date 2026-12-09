@@ -1,6 +1,6 @@
 ---
 cover:
-  image: "/images/ccna-advanced-bgp-mpls-lab-1svg.svg"
+  image: "/images/ccna-vlans-8021q-trunking-inter-vlan-routing-lab-3.svg"
 title: "CCNA Expert Lab: BGP Confederations, MPLS L2VPN, and Route Reflectors"
 date: "2026-11-20"
 draft: false
@@ -52,7 +52,7 @@ cd ccna-expert-lab
 
 The following diagram models a **four‑site enterprise** connected via a **service‑provider MPLS core**. The core consists of three Provider Edge (PE) routers that run BGP confederation and MPLS L2VPN. A dedicated **Route Reflector (RR)** sits in the provider core to simplify iBGP.
 
-![Enterprise Architecture Topology](/images/ccna-advanced-bgp-mpls-lab-1svg.svg)
+![Enterprise Architecture Topology](/images/ccna-vlans-8021q-trunking-inter-vlan-routing-lab-3.svg)
 
 **Key points of the diagram**
 
