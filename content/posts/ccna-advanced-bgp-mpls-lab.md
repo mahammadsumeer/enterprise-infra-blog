@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/ccna-advanced-bgp-mpls-lab-1svg.svg"
 title: "CCNA Expert Lab: BGP Confederations, MPLS L2VPN, and Route Reflectors"
 date: "2026-11-20"
 draft: false
@@ -50,56 +52,7 @@ cd ccna-expert-lab
 
 The following diagram models a **four‑site enterprise** connected via a **service‑provider MPLS core**. The core consists of three Provider Edge (PE) routers that run BGP confederation and MPLS L2VPN. A dedicated **Route Reflector (RR)** sits in the provider core to simplify iBGP.
 
-```mermaid
-graph LR
-    subgraph "Enterprise Site A"
-        A["Host A (Ubuntu)"] --> R1["R1 (Edge Router, OSPF)"]
-    end
-
-    subgraph "Enterprise Site B"
-        B["Host B (Ubuntu)"] --> R2["R2 (Edge Router, OSPF)"]
-    end
-
-    subgraph "Enterprise Site C"
-        C["Host C (Ubuntu)"] --> R3["R3 (Edge Router, OSPF)"]
-    end
-
-    subgraph "Enterprise Site D"
-        D["Host D (Ubuntu)"] --> R4["R4 (Edge Router, OSPF)"]
-    end
-
-    subgraph "Provider Core"
-        PE1["PE1 (FRR, AS 65001)"] 
-        PE2["PE2 (FRR, AS 65002)"]
-        PE3["PE3 (FRR, AS 65003)"]
-        RR["RR (FRR, AS 65000)"]
-        PE1 --> RR
-        PE2 --> RR
-        PE3 --> RR
-    end
-
-    %% MPLS L2VPN pseudowires
-    PE1 -->|PW1| PE2
-    PE2 -->|PW2| PE3
-    PE3 -->|PW3| PE1
-
-    %% iBGP sessions (confederation)
-    PE1 -.->|iBGP| PE2
-    PE2 -.->|iBGP| PE3
-    PE3 -.->|iBGP| PE1
-
-    %% Customer edge connections
-    R1 -->|MPLS| PE1
-    R2 -->|MPLS| PE2
-    R3 -->|MPLS| PE3
-    R4 -->|MPLS| PE1
-
-    %% OSPF intra‑site
-    R1 -->|OSPF| R2
-    R2 -->|OSPF| R3
-    R3 -->|OSPF| R4
-    R4 -->|OSPF| R1
-```
+![Enterprise Architecture Topology](/images/ccna-advanced-bgp-mpls-lab-1svg.svg)
 
 **Key points of the diagram**
 
