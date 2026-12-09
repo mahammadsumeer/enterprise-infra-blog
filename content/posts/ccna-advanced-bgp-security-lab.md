@@ -633,11 +633,3 @@ The rapid flapping indicates the TTL check rejected the packet (normal behavior)
 | **Backup** | `write memory` performed on every device; `copy running-config startup-config` verified. |
 
 Congratulations! You have now built a **production‑grade BGP lab** that demonstrates advanced route filtering, community manipulation, and robust security controls. Use this foundation to explore deeper topics such as **BGP Confederations**, **BGP Add‑Path**, and **BGP‑based Traffic Engineering** in future labs. Happy routing!
-
-![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
-
-
-![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
-
-
-![Enterprise Architecture Topology](/images/bgp-security-lab-topology.svg)
