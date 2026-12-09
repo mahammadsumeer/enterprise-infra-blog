@@ -46,13 +46,13 @@ By the end of the lab, participants will have a reproducible, production‑grade
 
 The following diagram models a **three‑zone** enterprise network:
 
+![Enterprise Architecture Topology](/images/ethical-hacking-nmap-metasploit-topology.svg)
+
 * **DMZ** – Public‑facing web tier (Apache, Nginx, and a vulnerable WordPress instance).
 * **Internal** – Application tier (Tomcat, PostgreSQL) and a **Security Operations Center (SOC)** host running the ELK stack.
 * **Management** – Centralized automation host (Terraform/Ansible) and a **Vulnerability Assessment Server** (OpenVAS).
 
 All traffic between zones is filtered by an **Open vSwitch** bridge acting as a virtual router with **iptables** ACLs. The lab runs entirely on a single physical workstation; each node is a Docker container or a lightweight VM.
-
-![Enterprise Architecture Topology](/images/ethical-hacking-nmap-metasploit-topology.svg)
 
 ### 2.1 IP Addressing Scheme
 | Zone | Hostname | Interface | IPv4 | IPv6 (optional) |
