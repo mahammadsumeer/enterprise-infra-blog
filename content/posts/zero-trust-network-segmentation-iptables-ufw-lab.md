@@ -43,13 +43,13 @@ By the end of the lab you will have a **fully functional, reproducible environme
 
 The following diagram visualises the **Zero‑Trust Segmented Network** we will build. It consists of three logical zones:
 
+![Enterprise Architecture Topology](/images/zero-trust-network-segmentation-topology.svg)
+
 1. **DMZ Zone** – Public‑facing services (NGINX, SSH).  
 2. **Application Zone** – Internal business logic (Node.js, PostgreSQL).  
 3. **Management Zone** – Centralized logging, monitoring, and admin access (ELK stack, Grafana).
 
 All traffic between zones must be **mutually authenticated** using WireGuard and **policy‑driven** by OVS flow tables. The host `fw01` runs nftables as a stateful perimeter firewall and also hosts OVS bridges that enforce intra‑zone segmentation.
-
-![Enterprise Architecture Topology](/images/zero-trust-network-segmentation-topology.svg)
 
 **Key points to notice:**
 
