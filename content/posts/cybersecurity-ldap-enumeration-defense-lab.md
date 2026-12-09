@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/cybersecurity-ldap-enumeration-defense-lab-1svg.svg"
 title: "Cyber Security Lab: LDAP Enumeration, Injection, and Hardening with TLS"
 date: "2026-11-21"
 draft: false
@@ -56,25 +58,7 @@ The following diagram models a **minimal yet realistic enterprise directory serv
 5. **Syslog Server (rsyslog)** – central log collector for audit trails.
 6. **Attacker VM** – optional, used to simulate external threat actors.
 
-```mermaid
-graph LR
-    A["Client Workstation (Ubuntu)"] --> B["Edge Router (VyOS)"]
-    B --> C["Docker Host (Ubuntu)"]
-    C --> D["OpenLDAP Container (slapd)"]
-    C --> E["Stunnel Container (TLS Terminator)"]
-    C --> F["Rsyslog Container (Log Collector)"]
-    G["Attacker VM (Kali Linux)"] --> B
-    D --> H["LDAP Data Volume (Docker)"]
-    E --> D
-    F --> D
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style G fill:#ff9,stroke:#333,stroke-width:2px
-    style B fill:#9ff,stroke:#333,stroke-width:2px
-    style C fill:#9f9,stroke:#333,stroke-width:2px
-    style D fill:#cff,stroke:#333,stroke-width:2px
-    style E fill:#fcf,stroke:#333,stroke-width:2px
-    style F fill:#ffc,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/cybersecurity-ldap-enumeration-defense-lab-1svg.svg)
 
 **Explanation of Nodes**
 
