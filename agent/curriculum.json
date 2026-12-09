@@ -253,7 +253,7 @@
     "level": "Intermediate",
     "slug": "ccna-eigrp-vpn-lab",
     "title": "CCNA Lab: Implementing EIGRP over IPsec VPN between Branch Sites",
-    "done": false
+    "done": true
   },
   {
     "id": 33,
