@@ -269,7 +269,7 @@
     "level": "Beginner",
     "slug": "ethical-hacking-phishing-simulation-lab",
     "title": "Ethical Hacking Lab: Crafting Phishing Emails and Simulating User Clicks with GoPhish",
-    "done": false
+    "done": true
   },
   {
     "id": 35,
