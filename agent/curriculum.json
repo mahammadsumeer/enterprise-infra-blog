@@ -277,7 +277,7 @@
     "level": "Beginner",
     "slug": "aws-lambda-serverless-api-gateway-lab",
     "title": "AWS Lab: Deploying a Serverless REST API using Lambda, API Gateway, and DynamoDB",
-    "done": false
+    "done": true
   },
   {
     "id": 36,
