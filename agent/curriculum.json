@@ -293,7 +293,7 @@
     "level": "Beginner",
     "slug": "gcp-bigquery-data-warehouse-lab",
     "title": "GCP Lab: Creating a Data Warehouse with BigQuery and Loading Data via Cloud Storage",
-    "done": false
+    "done": true
   },
   {
     "id": 38,
