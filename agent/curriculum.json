@@ -301,7 +301,7 @@
     "level": "Expert",
     "slug": "devops-helm-operator-advanced-deployment-lab",
     "title": "DevOps Lab: Advanced Application Deployment using Helm Operator and Flux CD",
-    "done": false
+    "done": true
   },
   {
     "id": 39,
