@@ -309,7 +309,7 @@
     "level": "Intermediate",
     "slug": "devsecops-aws-codepipeline-security-scanning-lab",
     "title": "DevSecOps Lab: Integrating Security Scanning into AWS CodePipeline with CodeBuild",
-    "done": false
+    "done": true
   },
   {
     "id": 40,
