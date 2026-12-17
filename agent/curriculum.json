@@ -317,6 +317,6 @@
     "level": "Expert",
     "slug": "devsecops-azure-sentinel-automation-playbooks-lab",
     "title": "DevSecOps Lab: Automating Threat Response with Azure Sentinel Playbooks and Logic Apps",
-    "done": false
+    "done": true
   }
 ]
