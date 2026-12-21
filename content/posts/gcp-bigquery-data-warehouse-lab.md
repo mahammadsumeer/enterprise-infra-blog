@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/gcp-bigquery-data-warehouse-lab.svg"
 title: "GCP Lab: Creating a Data Warehouse with BigQuery and Loading Data via Cloud Storage"
 date: "2026-12-15"
 draft: false
@@ -38,26 +40,7 @@ The purpose of this hands‑on lab is to guide you through the end‑to‑end cr
 
 The following diagram illustrates the logical architecture that will be built during the lab. It reflects a typical **data‑lake‑to‑warehouse** pattern used by enterprises that need to ingest raw files, stage them, and then expose curated tables to downstream analytics tools (Looker, Tableau, etc.).
 
-```mermaid
-graph LR
-    subgraph "VPC: data‑warehouse‑vpc"
-        GW["Internet Gateway (Cloud NAT)"]
-        FW["Firewall (Allow 443/80 from 0.0.0.0/0)"]
-        SA["Service Account (bigquery‑loader)"]
-        BUCKET["Cloud Storage Bucket (raw‑data‑bucket)"]
-        BQ["BigQuery Dataset (sales_dw)"]
-        DS["Dataflow Job (optional)"]
-        SCHED["Scheduled Query (daily)"]
-    end
-
-    GW --> FW
-    FW --> SA
-    SA --> BUCKET
-    SA --> BQ
-    BUCKET --> DS
-    DS --> BQ
-    SCHED --> BQ
-```
+![Enterprise Architecture Topology](/images/gcp-bigquery-data-warehouse-lab.svg)
 
 *All node labels are wrapped in double quotes as required by the **CRITICAL MERMAID RULE**.*
 
