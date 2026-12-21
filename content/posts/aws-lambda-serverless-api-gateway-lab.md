@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/aws-lambda-serverless-api-gateway-lab.svg"
 title: "AWS Lab: Deploying a Serverless REST API using Lambda, API Gateway, and DynamoDB"
 date: "2026-12-13"
 draft: false
@@ -40,39 +42,7 @@ By the end of the lab you will have a **fully functional, version‑controlled, 
 
 The following diagram visualises the logical flow of a request from a consumer (e.g., a web or mobile client) to the data layer, including the security controls that make the architecture production‑ready.
 
-```mermaid
-graph TD
-    Client["Client (Browser / Mobile)"]
-    DNS["Route53 Hosted Zone"]
-    CustomDomain["API Custom Domain (example.api.mycompany.com)"]
-    APIGW["API Gateway (REST)"]
-    WAF["AWS WAF (Managed Rules)"]
-    UsagePlan["API Gateway Usage Plan"]
-    Lambda["Lambda Function (Node.js)"]
-    VPC["VPC (Optional – for private DynamoDB endpoint)"]
-    DynamoEndpoint["DynamoDB VPC Endpoint"]
-    Dynamo["DynamoDB Table (Orders)"]
-    SecretsMgr["Secrets Manager (Env Variables)"]
-    CloudWatch["CloudWatch Logs & Metrics"]
-    XRay["AWS X‑Ray (Tracing)"]
-    IAMRole["IAM Role (Lambda Execution)"]
-    IAMPolicy["IAM Policy (Least‑Privilege)"]
-    
-    Client --> DNS
-    DNS --> CustomDomain
-    CustomDomain --> WAF
-    WAF --> APIGW
-    APIGW --> UsagePlan
-    UsagePlan --> Lambda
-    Lambda --> IAMRole
-    IAMRole --> IAMPolicy
-    IAMPolicy --> Dynamo
-    Lambda --> SecretsMgr
-    Lambda --> CloudWatch
-    Lambda --> XRay
-    Dynamo --> DynamoEndpoint
-    DynamoEndpoint --> VPC
-```
+![Enterprise Architecture Topology](/images/aws-lambda-serverless-api-gateway-lab.svg)
 
 **Key Architectural Decisions**
 
