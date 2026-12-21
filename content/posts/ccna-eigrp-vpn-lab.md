@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/ccna-eigrp-vpn-lab.svg"
 title: "CCNA Lab: Implementing EIGRP over IPsec VPN between Branch Sites"
 date: "2026-12-09"
 draft: false
@@ -42,27 +44,7 @@ The purpose of this hands‑on lab is to design, implement, and validate a **dua
 
 The following diagram illustrates the logical layout of the lab. Two branch sites (Branch‑A and Branch‑B) are connected to a **central Internet Cloud** that represents the public ISP. Each branch contains a **router**, a **switch**, and a **client PC**. The routers use **VTI‑based IPsec** to create a point‑to‑point tunnel, and EIGRP runs over that tunnel to exchange routing information.
 
-```mermaid
-graph LR
-    subgraph "Branch‑A"
-        A["Router‑A (IOS‑XE)"] --> B["Switch‑A (Layer‑2)"]
-        B --> C["PC‑A (Ubuntu)"]
-    end
-
-    subgraph "Branch‑B"
-        D["Router‑B (IOS‑XE)"] --> E["Switch‑B (Layer‑2)"]
-        E --> F["PC‑B (Ubuntu)"]
-    end
-
-    subgraph "Internet Cloud"
-        G["ISP‑Router‑1 (Public)"]
-        H["ISP‑Router‑2 (Public)"]
-    end
-
-    A -- "WAN1 (10.0.0.1/30)" --> G
-    D -- "WAN2 (10.0.0.5/30)" --> H
-    G -- "Public Internet" --> H
-```
+![Enterprise Architecture Topology](/images/ccna-eigrp-vpn-lab.svg)
 
 ### 2.1 Design Rationale
 | Design Element | Reason |
