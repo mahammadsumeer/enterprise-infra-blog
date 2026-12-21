@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/hardware-fiber-optic-cable-testing-lab.svg"
 title: "Hardware Lab: Fiber Optic Cable Testing, OTDR Use, and Link Verification"
 date: "2026-12-08"
 draft: false
@@ -50,24 +52,7 @@ All software components are **free and open source**; the only cost is the OTDR 
 
 The following diagram illustrates the **minimal production topology** that the lab will emulate. It mirrors a typical data‑center edge where a **single‑mode fiber** connects a **Core Switch** to an **Aggregation Switch**. The OTDR and power‑meter are placed on the **Test Bench** side for initial verification, then removed for production.
 
-```mermaid
-graph LR
-    A["Test Bench (Laptop – Ubuntu)"] --> B["OTDR (OTDRpy)"]
-    B --> C["Fiber Patch Panel (LC)"]
-    C --> D["Fiber Link (Single‑Mode 10 GbE)"]
-    D --> E["Core Switch (SFP+ Slot 1)"]
-    D --> F["Aggregation Switch (SFP+ Slot 2)"]
-    E --> G["Server Farm (10 GbE)"]
-    F --> H["Edge Router (10 GbE)"]
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#bbf,stroke:#333,stroke-width:2px
-    style C fill:#ddf,stroke:#333,stroke-width:2px
-    style D stroke:#0a0,stroke-width:3px
-    style E fill:#cfc,stroke:#333,stroke-width:2px
-    style F fill:#cfc,stroke:#333,stroke-width:2px
-    style G fill:#ffc,stroke:#333,stroke-width:2px
-    style H fill:#ffc,stroke:#333,stroke-width:2px
-```
+![Enterprise Architecture Topology](/images/hardware-fiber-optic-cable-testing-lab.svg)
 
 *Key points*:
 
