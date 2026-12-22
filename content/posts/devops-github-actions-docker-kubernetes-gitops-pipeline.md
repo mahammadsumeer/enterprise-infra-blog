@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/devops-github-actions-docker-kubernetes-gitops-pipeline.svg"
 title: "DevOps End-to-End Lab: CI/CD Pipeline with GitHub Actions, Docker & ArgoCD on Kubernetes"
 date: "2026-11-15"
 draft: false
@@ -53,30 +55,7 @@ By the end of the lab you will have:
 
 The diagram below visualises the logical flow of artifacts and control planes across the environment. It is deliberately kept simple for readability, yet it mirrors a typical enterprise DevSecOps topology.
 
-```mermaid
-graph LR
-    A["GitHub Repo (Source)"] --> B["GitHub Actions Runner"]
-    B --> C["Docker Engine (Build)"]
-    C --> D["Trivy Scanner"]
-    C --> E["Docker Registry (Harbor)"]
-    E --> F["Argo CD (GitOps Controller)"]
-    F --> G["K3s Control Plane"]
-    G --> H["App Namespace (Production)"]
-    H --> I["Service (NodePort)"]
-    I --> J["Ingress (NGINX)"]
-    subgraph Monitoring
-        K["Prometheus"]
-        L["Grafana"]
-    end
-    G --> K
-    K --> L
-    subgraph Security
-        M["OPA Gatekeeper"]
-        N["NetworkPolicy"]
-    end
-    G --> M
-    G --> N
-```
+![Enterprise Architecture Topology](/images/devops-github-actions-docker-kubernetes-gitops-pipeline.svg)
 
 **Key points to notice:**
 
