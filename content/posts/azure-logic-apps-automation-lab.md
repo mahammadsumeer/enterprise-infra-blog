@@ -1,4 +1,6 @@
 ---
+cover:
+  image: "/images/azure-logic-apps-automation-lab.svg"
 title: "Azure Lab: Automating Workflows with Logic Apps and Azure Functions"
 date: "2026-12-14"
 draft: false
@@ -38,49 +40,7 @@ The purpose of this hands‑on lab is to build a **production‑grade, end‑to�
 
 The diagram below reflects a **zero‑trust, hub‑spoke** topology typical for a mid‑size enterprise that wants to isolate workloads while still enabling seamless data flow between serverless components.
 
-```mermaid
-graph TD
-    subgraph Hub["Hub Virtual Network (10.0.0.0/16)"]
-        GW["VPN Gateway (Azure)"]
-        FW["Azure Firewall"]
-        DNS["Azure DNS Private Resolver"]
-    end
-
-    subgraph Spoke["Spoke VNet (10.1.0.0/16)"]
-        SA["Storage Account (stlablogic)"]
-        Q1["Queue: inbound-queue"]
-        Q2["Queue: outbound-queue"]
-        FT["Table Storage (Lookup)"]
-        CF["Cosmos DB (SQL API)"]
-        FN["Function App (func‑lab)"]
-        LA["Logic App (logic‑lab)"]
-        MI["Managed Identity (lab‑mi)"]
-    end
-
-    subgraph External["External Services"]
-        API["Third‑Party REST API"]
-        TEAMS["Microsoft Teams Webhook"]
-    end
-
-    GW --> FW
-    FW --> DNS
-    DNS --> SA
-    DNS --> FN
-    DNS --> LA
-    SA --> Q1
-    SA --> Q2
-    SA --> FT
-    FN --> Q1
-    FN --> Q2
-    FN --> MI["Managed Identity (lab‑mi)"]
-    LA --> Q2
-    LA --> API
-    LA --> CF
-    LA --> TEAMS
-    MI --> SA
-    MI --> CF
-    MI --> Q2
-```
+![Enterprise Architecture Topology](/images/azure-logic-apps-automation-lab.svg)
 
 **Key architectural notes**
 
